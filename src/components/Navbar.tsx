@@ -47,12 +47,12 @@ export const Navbar = () => {
             <header className={`sticky top-0 z-50 w-full transition-all duration-500 ${
                 scrolled
                     ? 'py-3 px-4 md:px-8'
-                    : 'py-5 bg-transparent'
+                    : 'py-5 px-5 md:px-8'
             }`}>
-                <div className={`mx-auto flex items-center justify-between transition-all duration-500 ${
+                <div className={`mx-auto flex items-center justify-between border transition-all duration-500 ${
                     scrolled
-                        ? 'max-w-6xl bg-white/75 backdrop-blur-2xl border border-white/60 shadow-[0_20px_50px_rgba(0,37,70,0.15)] rounded-2xl py-3 px-6 md:px-8'
-                        : 'max-w-7xl px-5 md:px-8'
+                        ? 'max-w-6xl bg-white/75 backdrop-blur-2xl border-white/60 shadow-[0_20px_50px_rgba(0,37,70,0.15)] rounded-2xl py-3 px-6 md:px-8'
+                        : 'max-w-7xl bg-transparent border-transparent shadow-none rounded-2xl py-3 px-4 md:px-6'
                 }`}>
                     {/* Logo */}
                     <a href="/#" className="flex items-center gap-3 group">
@@ -116,7 +116,7 @@ export const Navbar = () => {
                     {/* Mobile menu toggle */}
                     <button
                         onClick={() => setMobileOpen(!mobileOpen)}
-                        className="lg:hidden p-2 rounded-xl bg-gray-50 border border-gray-100 text-gray-700"
+                        className="lg:hidden p-2 rounded-xl bg-gray-50 border border-gray-100 text-gray-700 outline-none focus:outline-none focus:ring-0 active:bg-gray-100"
                     >
                         <span className="material-symbols-outlined text-[20px]">{mobileOpen ? 'close' : 'menu'}</span>
                     </button>
