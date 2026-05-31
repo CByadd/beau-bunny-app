@@ -1,0 +1,129 @@
+import { useEffect, useRef } from 'react';
+
+const stats = [
+    { value: '30+', label: 'Years in Education', icon: '🏆', color: '#F4D03F', glow: 'rgba(244, 208, 63, 0.3)' },
+    { value: '20K+', label: 'Children Nurtured', icon: '👧', color: '#FF9F1C', glow: 'rgba(255, 159, 28, 0.3)' },
+    { value: 'TNED', label: 'Govt. Approved', icon: '✅', color: '#00E5FF', glow: 'rgba(0, 229, 255, 0.3)' },
+    { value: 'Smart', label: 'Curriculum Powered', icon: '🌟', color: '#FF5C5C', glow: 'rgba(255, 92, 92, 0.3)' },
+];
+
+export const Stats = () => {
+    const sectionRef = useRef<HTMLElement>(null);
+
+    useEffect(() => {
+        const observer = new IntersectionObserver(
+            (entries) => {
+                entries.forEach(e => {
+                    if (e.isIntersecting) {
+                        e.target.querySelectorAll('.stat-number').forEach((el, i) => {
+                            setTimeout(() => {
+                                el.classList.add('animate-bounce-in');
+                            }, i * 150);
+                        });
+                    }
+                });
+            },
+            { threshold: 0.3 }
+        );
+        if (sectionRef.current) observer.observe(sectionRef.current);
+        return () => observer.disconnect();
+    }, []);
+
+    return (
+        <section ref={sectionRef} className="py-24 px-5 md:px-8 relative overflow-hidden"
+            style={{ background: 'linear-gradient(135deg, #001a3a 0%, #002546 40%, #0d1f3c 70%, #1a0533 100%)' }}>
+            {/* Stars background */}
+            <div className="absolute inset-0 overflow-hidden pointer-events-none">
+                {Array.from({ length: 30 }).map((_, i) => (
+                    <div
+                        key={i}
+                        className="absolute rounded-full bg-white"
+                        style={{
+                            width: Math.random() * 3 + 1 + 'px',
+                            height: Math.random() * 3 + 1 + 'px',
+                            top: Math.random() * 100 + '%',
+                            left: Math.random() * 100 + '%',
+                            opacity: Math.random() * 0.6 + 0.2,
+                            animation: `sparkle-anim ${2 + Math.random() * 3}s ease-in-out infinite`,
+                            animationDelay: Math.random() * 3 + 's',
+                        }}
+                    />
+                ))}
+            </div>
+
+            <div className="max-w-6xl mx-auto relative z-10">
+                {/* Header */}
+                <div className="text-center mb-16">
+                    {/* Bunny on moon */}
+                    <div className="flex justify-center mb-6">
+                        <div className="relative">
+                            <div className="w-24 h-24 rounded-full flex items-center justify-center shadow-2xl"
+                                style={{ background: 'linear-gradient(135deg, #F4D03F, #FF9F1C)' }}>
+                                <span className="material-symbols-outlined text-white text-[48px]"
+                                    style={{ fontVariationSettings: "'FILL' 1" }}>cruelty_free</span>
+                            </div>
+                            <div className="absolute -top-2 -right-2 text-2xl animate-bounce">✨</div>
+                            <div className="absolute -bottom-2 -left-2 text-xl float-2">🌟</div>
+                        </div>
+                    </div>
+
+                    <h2 className="font-black text-3xl md:text-4xl text-white mb-4" style={{ fontFamily: "'Baloo 2', cursive" }}>
+                        30 Years of Nurturing{' '}
+                        <span style={{ color: '#F4D03F' }}>Little Minds</span>
+                    </h2>
+                    <p className="text-blue-200 max-w-2xl mx-auto leading-relaxed">
+                        Beau Bunnys is brought to you by the team behind{' '}
+                        <span className="font-black text-white">Sai Kids Academy, Ammapet</span>{' '}
+                        — one of Salem's most trusted educational institutions for over three decades.
+                    </p>
+                </div>
+
+                {/* Stats */}
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+                    {stats.map((s, i) => (
+                        <div key={i} className="text-center group reveal" style={{ animationDelay: `${i * 0.15}s` }}>
+                            <div className="relative inline-block">
+                                {/* Glow ring */}
+                                <div className="w-28 h-28 rounded-full mx-auto mb-4 flex flex-col items-center justify-center relative border-2 border-white/10 transition-all duration-300 group-hover:scale-110"
+                                    style={{
+                                        background: `radial-gradient(circle, ${s.glow} 0%, rgba(255,255,255,0.05) 70%)`,
+                                        boxShadow: `0 0 40px ${s.glow}`
+                                    }}>
+                                    <div className="text-3xl mb-1">{s.icon}</div>
+                                    <div className="stat-number font-black text-xl leading-none" style={{ color: s.color, fontFamily: "'Baloo 2', cursive" }}>
+                                        {s.value}
+                                    </div>
+                                </div>
+                            </div>
+                            <p className="text-[11px] uppercase tracking-widest text-blue-200 font-bold">{s.label}</p>
+                        </div>
+                    ))}
+                </div>
+
+                {/* Trust bar */}
+                <div className="mt-16 p-6 rounded-2xl border border-white/10 bg-white/5 backdrop-blur-sm flex flex-col md:flex-row items-center gap-6 justify-between">
+                    <div className="flex items-center gap-4">
+                        <div className="text-4xl">🏫</div>
+                        <div>
+                            <div className="font-black text-white text-lg" style={{ fontFamily: "'Baloo 2', cursive" }}>Sai Kids Academy, Ammapet</div>
+                            <div className="text-blue-300 text-sm">The legacy continues at Beau Bunnys Play School</div>
+                        </div>
+                    </div>
+                    <div className="flex gap-4 flex-wrap justify-center">
+                        {[
+                            { icon: '🛡️', label: 'TNED Licensed' },
+                            { icon: '📜', label: 'MA, M.Ed, M.Phil' },
+                            { icon: '🏆', label: 'PAMA USA Award' },
+                            { icon: '✍️', label: "Salem's 1st Handwriting Centre" },
+                        ].map((t, i) => (
+                            <div key={i} className="flex items-center gap-2 px-3 py-2 rounded-xl bg-white/10 border border-white/10">
+                                <span className="text-lg">{t.icon}</span>
+                                <span className="text-xs font-bold text-blue-100">{t.label}</span>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            </div>
+        </section>
+    );
+};
