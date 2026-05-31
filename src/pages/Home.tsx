@@ -128,9 +128,12 @@ export const Home = () => {
 
                             {/* ── Eyebrow label ── */}
                             <div className="animate-fade-in-up" style={{ animationDelay: '0.05s' }}>
-                                <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-[10.5px] font-semibold uppercase tracking-[0.1em] border"
-                                    style={{ background: '#fffbf0', borderColor: '#fde68a', color: '#92400e' }}>
-                                    <span className="w-1.5 h-1.5 rounded-full bg-orange-400 animate-pulse" />
+                                <span className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full text-[10.5px] font-extrabold uppercase tracking-[0.12em] border shadow-sm transition-all hover:shadow"
+                                    style={{ background: 'linear-gradient(135deg, #fffbeb, #fef3c7)', borderColor: '#fde68a', color: '#92400e' }}>
+                                    <span className="relative flex h-2 w-2">
+                                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-orange-400 opacity-75"></span>
+                                        <span className="relative inline-flex rounded-full h-2 w-2 bg-orange-500"></span>
+                                    </span>
                                     Admissions Open · 2025 – 26
                                 </span>
                             </div>
@@ -138,10 +141,10 @@ export const Home = () => {
                             {/* ── Headline block ── */}
                             <div className="animate-fade-in-up" style={{ animationDelay: '0.15s' }}>
                                 {/* Pre-line flourish */}
-                                <div className="flex items-center gap-3 mb-3 justify-center lg:justify-start">
-                                    <div className="h-px flex-1 max-w-[36px]" style={{ background: 'linear-gradient(90deg, transparent, #FF9F1C)' }} />
-                                    <span className="text-[10px] font-medium uppercase tracking-[0.18em] text-orange-500">Salem's Premier Playschool</span>
-                                    <div className="h-px flex-1 max-w-[36px]" style={{ background: 'linear-gradient(90deg, #FF9F1C, transparent)' }} />
+                                <div className="flex items-center gap-2 mb-3.5 justify-center lg:justify-start">
+                                    <span className="text-amber-500 text-[12px] animate-pulse">✦</span>
+                                    <span className="text-[10px] font-black uppercase tracking-[0.24em] text-orange-500">Salem's Premier Playschool</span>
+                                    <span className="text-amber-500 text-[12px] animate-pulse">✦</span>
                                 </div>
 
                                 <h1 className="leading-[1.12] tracking-tight text-[#0f1a2e]"

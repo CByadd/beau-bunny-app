@@ -84,8 +84,8 @@ export const Day = () => {
                                     </div>
                                 </div>
 
-                                {/* Bunny - right/left half on desktop (aligned right next to the timeline dot) */}
-                                <div className={`hidden md:flex md:w-5/12 items-center ${i % 2 === 0 ? 'justify-start pl-6' : 'justify-end pr-6'}`}>
+                                {/* Bunny - right/left half on desktop (aligned right next to the timeline dot, with perfect clearance) */}
+                                <div className={`hidden md:flex md:w-5/12 items-center ${i % 2 === 0 ? 'justify-start pl-14' : 'justify-end pr-14'}`}>
                                     <BunnyDayPose color={step.color} pose={step.bunnyPose} />
                                 </div>
                             </div>
