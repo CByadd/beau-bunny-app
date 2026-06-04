@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import tnedIcon from '../assets/tned-icon.png';
 
 const stats = [
     { value: '30+', label: 'Years in Education', icon: '🏆', color: '#F4D03F', glow: 'rgba(244, 208, 63, 0.3)' },
@@ -89,7 +90,11 @@ export const Stats = () => {
                                         background: `radial-gradient(circle, ${s.glow} 0%, rgba(255,255,255,0.05) 70%)`,
                                         boxShadow: `0 0 40px ${s.glow}`
                                     }}>
-                                    <div className="text-3xl mb-1">{s.icon}</div>
+                                    {s.label === 'Govt. Approved' ? (
+                                        <img src={tnedIcon} className="w-8 h-8 object-contain mb-1" alt="TNED Approved Logo" />
+                                    ) : (
+                                        <div className="text-3xl mb-1">{s.icon}</div>
+                                    )}
                                     <div className="stat-number font-black text-xl leading-none" style={{ color: s.color, fontFamily: "'Baloo 2', cursive" }}>
                                         {s.value}
                                     </div>
@@ -117,7 +122,11 @@ export const Stats = () => {
                             { icon: '✍️', label: "Salem's 1st Handwriting Centre" },
                         ].map((t, i) => (
                             <div key={i} className="flex items-center gap-2 px-3 py-2 rounded-xl bg-white/10 border border-white/10">
-                                <span className="text-lg">{t.icon}</span>
+                                {t.label === 'TNED Licensed' ? (
+                                    <img src={tnedIcon} className="w-5 h-5 object-contain" alt="TNED Licensed Logo" />
+                                ) : (
+                                    <span className="text-lg">{t.icon}</span>
+                                )}
                                 <span className="text-xs font-bold text-blue-100">{t.label}</span>
                             </div>
                         ))}

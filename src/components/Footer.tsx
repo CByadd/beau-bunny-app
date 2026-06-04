@@ -1,13 +1,9 @@
+import tnedIcon from '../assets/tned-icon.png';
+import logoImg from '../assets/logo.png';
+
 export const Footer = () => (
     <footer className="relative overflow-hidden"
         style={{ background: 'linear-gradient(135deg, #001020 0%, #002546 50%, #0d1f3c 100%)' }}>
-        {/* Top wave */}
-        <div className="absolute top-0 left-0 right-0 overflow-hidden" style={{ height: '60px' }}>
-            <svg viewBox="0 0 1440 60" preserveAspectRatio="none" className="w-full h-full" style={{ transform: 'scaleY(-1)' }}>
-                <path d="M0,0 C360,60 1080,60 1440,0 L1440,60 L0,60 Z" fill="#f0fff4" opacity="0.3" />
-            </svg>
-        </div>
-
         {/* Decorative stars */}
         {Array.from({ length: 15 }).map((_, i) => (
             <div key={i} className="absolute rounded-full bg-white pointer-events-none"
@@ -28,11 +24,7 @@ export const Footer = () => (
                 {/* Brand */}
                 <div className="lg:col-span-2">
                     <div className="flex items-center gap-3 mb-6">
-                        <div className="w-14 h-14 rounded-2xl flex items-center justify-center shadow-xl"
-                            style={{ background: 'linear-gradient(135deg, #FF9F1C, #FF5C5C)' }}>
-                            <span className="material-symbols-outlined text-white text-[28px]"
-                                style={{ fontVariationSettings: "'FILL' 1" }}>cruelty_free</span>
-                        </div>
+                        <img src={logoImg} className="w-24 h-24 object-contain" alt="Beau Bunnys Logo" />
                         <div>
                             <div className="font-black text-white text-2xl" style={{ fontFamily: "'Baloo 2', cursive" }}>
                                 Beau Bunnys
@@ -113,7 +105,11 @@ export const Footer = () => (
                         { icon: '📱', label: 'Daily Updates' },
                     ].map((b, i) => (
                         <div key={i} className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/8 border border-white/10 text-xs text-blue-200 font-bold">
-                            <span className="text-sm">{b.icon}</span>
+                            {b.label === 'TNED Approved' ? (
+                                <img src={tnedIcon} className="w-4 h-4 object-contain" alt="TNED logo" />
+                            ) : (
+                                <span className="text-sm">{b.icon}</span>
+                            )}
                             {b.label}
                         </div>
                     ))}

@@ -1,3 +1,5 @@
+import tnedIcon from '../assets/tned-icon.png';
+
 const features = [
     {
         title: 'TNED Government Approved',
@@ -99,7 +101,11 @@ export const Campus = () => {
                         <div className="grid grid-cols-2 gap-3 flex-shrink-0">
                             {whyNumbers.map((n, i) => (
                                 <div key={i} className="flex items-center gap-3 bg-gray-50 rounded-xl px-4 py-3 border border-gray-100">
-                                    <span className="material-symbols-outlined text-[20px] text-orange-500" style={{ fontVariationSettings: "'FILL' 1" }}>{n.icon}</span>
+                                    {n.label === 'TNED Approved' ? (
+                                        <img src={tnedIcon} className="w-5 h-5 object-contain" alt="" />
+                                    ) : (
+                                        <span className="material-symbols-outlined text-[20px] text-orange-500" style={{ fontVariationSettings: "'FILL' 1" }}>{n.icon}</span>
+                                    )}
                                     <div>
                                         <div className="font-black text-[15px] text-[#0f1a2e]">{n.value}</div>
                                         <div className="text-[10px] font-semibold text-gray-400 uppercase tracking-wider">{n.label}</div>
@@ -124,10 +130,14 @@ export const Campus = () => {
                                     <div className="flex items-start justify-between mb-5">
                                         <div className="w-14 h-14 rounded-2xl flex items-center justify-center transition-transform duration-300 group-hover:scale-110"
                                             style={{ background: item.lightBg }}>
-                                            <span className="material-symbols-outlined text-[26px]"
-                                                style={{ color: item.color, fontVariationSettings: "'FILL' 1" }}>
-                                                {item.msIcon}
-                                            </span>
+                                            {item.title === 'TNED Government Approved' ? (
+                                                <img src={tnedIcon} className="w-8 h-8 object-contain" alt="" />
+                                            ) : (
+                                                <span className="material-symbols-outlined text-[26px]"
+                                                    style={{ color: item.color, fontVariationSettings: "'FILL' 1" }}>
+                                                    {item.msIcon}
+                                                </span>
+                                            )}
                                         </div>
                                         <span className="text-[10px] font-black px-2.5 py-1 rounded-full text-white"
                                             style={{ background: item.color }}>
