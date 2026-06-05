@@ -69,7 +69,9 @@ export const About = () => {
                                         style={{ background: 'linear-gradient(135deg, #FF9F1C, #f59e0b)', color: 'white' }}>
                                         JM
                                     </div>
-                                    <BunnyReading color="#FF9F1C" />
+                                    <div className="hidden md:block">
+                                        <BunnyReading color="#FF9F1C" />
+                                    </div>
                                 </div>
 
                                 <div className="flex-1">
@@ -108,7 +110,9 @@ export const About = () => {
                                         style={{ background: 'linear-gradient(135deg, #3b82f6, #6366f1)', color: 'white' }}>
                                         DS
                                     </div>
-                                    <BunnyReading color="#3b82f6" />
+                                    <div className="hidden md:block">
+                                        <BunnyReading color="#3b82f6" />
+                                    </div>
                                 </div>
 
                                 <div className="flex-1">

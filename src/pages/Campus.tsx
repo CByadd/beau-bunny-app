@@ -1,4 +1,4 @@
-import tnedIcon from '../assets/tned-icon.png';
+import tnedIcon from '../assets/tned-icon.webp';
 
 const features = [
     {

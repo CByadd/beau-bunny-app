@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { SmoothImage } from './SmoothImage';
-import img2 from '../assets/IMG-20260604-WA0002.jpg';
-import img3 from '../assets/IMG-20260604-WA0003.jpg';
-import img8 from '../assets/IMG-20260604-WA0008.jpg';
-import img10 from '../assets/IMG-20260604-WA0010.jpg';
+import img2 from '../assets/IMG-20260604-WA0002.webp';
+import img3 from '../assets/IMG-20260604-WA0003.webp';
+import img8 from '../assets/IMG-20260604-WA0008.webp';
+import img10 from '../assets/IMG-20260604-WA0010.webp';
 
 const galleryImages = [
     {

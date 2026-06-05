@@ -37,7 +37,7 @@ export const Navbar = () => {
                 }`}>
                     {/* Logo */}
                     <Link to="/" className="flex items-center gap-3 group">
-                        <img src="https://res.cloudinary.com/dvmuf6jfj/image/upload/v1780554525/Bea%20Bunny/w8kmzk1xhshkpmcrei4k.png" className="w-20 h-20 object-contain transition-all duration-300 group-hover:scale-110" alt="Beau Bunnys Logo" />
+                        <img src="https://res.cloudinary.com/dvmuf6jfj/image/upload/q_auto,f_auto/v1780554525/Bea%20Bunny/w8kmzk1xhshkpmcrei4k.png" className="w-20 h-20 object-contain transition-all duration-300 group-hover:scale-110" alt="Beau Bunnys Logo" />
                         <div className="flex flex-col">
                             <span className="font-black text-lg leading-none text-[#002546]"
                                 style={{ fontFamily: "'Baloo 2', cursive" }}>

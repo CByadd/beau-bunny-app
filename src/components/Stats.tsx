@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import tnedIcon from '../assets/tned-icon.png';
+import tnedIcon from '../assets/tned-icon.webp';
 
 const stats = [
     { value: '30+', label: 'Years in Education', icon: 'workspace_premium', color: '#F4D03F', glow: 'rgba(244, 208, 63, 0.3)' },

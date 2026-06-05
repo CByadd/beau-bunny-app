@@ -1,5 +1,5 @@
-import tnedIcon from '../assets/tned-icon.png';
-import logoImg from '../assets/logo.png';
+import tnedIcon from '../assets/tned-icon.webp';
+import logoImg from '../assets/logo.webp';
 
 export const Footer = () => (
     <footer className="relative overflow-hidden"

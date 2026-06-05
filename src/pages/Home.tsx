@@ -1,8 +1,8 @@
 import { useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { SmoothImage } from '../components/SmoothImage';
-import heroAnimals from '../assets/hero-animals.png';
-import tnedIcon from '../assets/tned-icon.png';
+import heroAnimals from '../assets/hero-animals.webp';
+import tnedIcon from '../assets/tned-icon.webp';
 import { Curriculum } from '../components/Curriculum';
 import { Stats } from '../components/Stats';
 import { Day } from '../components/Day';

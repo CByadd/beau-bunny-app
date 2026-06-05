@@ -145,7 +145,7 @@ export const Programs = () => {
                                 Tailored journeys nurturing curiosity, creativity, and foundational skills at every age.
                             </p>
                         </div>
-                        <a href="/#contact"
+                        <a href="/contact"
                             className="inline-flex items-center gap-2 px-5 py-3 rounded-xl font-bold text-sm text-white flex-shrink-0 transition-all hover:-translate-y-0.5 hover:shadow-lg"
                             style={{ background: 'linear-gradient(135deg,#FF9F1C,#ea580c)', boxShadow: '0 4px 20px rgba(255,159,28,0.3)' }}>
                             <span className="material-symbols-outlined text-[17px]">calendar_month</span>
@@ -156,7 +156,7 @@ export const Programs = () => {
                     {/* ── Cards flex container — centers last row ── */}
                     <div className="flex flex-wrap justify-center gap-8">
                         {programs.map((p, i) => (
-                            <div key={i} className="reveal group relative bg-white rounded-[2rem] border overflow-hidden transition-all duration-300 hover:shadow-[0_24px_50px_rgba(0,37,70,0.08)] hover:-translate-y-1.5 flex flex-col h-full w-full sm:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.5rem)] max-w-[370px]"
+                            <div key={i} className="reveal group relative bg-white rounded-[2rem] border overflow-hidden transition-all duration-300 hover:shadow-[0_24px_50px_rgba(0,37,70,0.08)] hover:-translate-y-1.5 flex flex-col w-full sm:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.5rem)] max-w-[370px]"
                                 style={{ borderColor: '#f1f5f9', animationDelay: `${i * 0.1}s`, transform: 'translateZ(0)' }}>
 
                                 {/* Image header */}
@@ -182,7 +182,7 @@ export const Programs = () => {
                                 </div>
 
                                 {/* Content Body */}
-                                <div className="flex-1 p-6 flex flex-col justify-between gap-5">
+                                <div className="flex-1 p-6 flex flex-col justify-between">
                                     <div>
                                         {/* Title and Icon row */}
                                         <div className="flex items-center gap-3 mb-2.5">
@@ -202,39 +202,42 @@ export const Programs = () => {
                                         <p className="text-gray-400 text-sm leading-relaxed">{p.desc}</p>
                                     </div>
 
-                                    {/* Features list */}
-                                    <div className="space-y-2.5 pt-1">
-                                        {p.features.map((f, j) => (
-                                            <div key={j} className="flex items-center gap-2.5 text-[13px] font-semibold text-[#334155]">
-                                                <span className="w-5 h-5 rounded-full flex items-center justify-center shrink-0"
-                                                    style={{ background: p.lightBg, color: p.color }}>
-                                                    <span className="material-symbols-outlined text-[12px] font-bold" style={{ fontVariationSettings: "'wght' 700" }}>check</span>
-                                                </span>
-                                                <span>{f}</span>
-                                            </div>
-                                        ))}
-                                    </div>
+                                    {/* Bottom content pushed to bottom of card */}
+                                    <div className="mt-6 flex flex-col gap-5">
+                                        {/* Features list */}
+                                        <div className="space-y-2.5 pt-1">
+                                            {p.features.map((f, j) => (
+                                                <div key={j} className="flex items-center gap-2.5 text-[13px] font-semibold text-[#334155]">
+                                                    <span className="w-5 h-5 rounded-full flex items-center justify-center shrink-0"
+                                                        style={{ background: p.lightBg, color: p.color }}>
+                                                        <span className="material-symbols-outlined text-[12px] font-bold" style={{ fontVariationSettings: "'wght' 700" }}>check</span>
+                                                    </span>
+                                                    <span>{f}</span>
+                                                </div>
+                                            ))}
+                                        </div>
 
-                                    {/* CTA Button */}
-                                    <a href="/#contact" className="mt-3 w-full py-3 px-4 rounded-xl font-bold text-xs flex items-center justify-center gap-2 transition-all duration-300 shadow-sm hover:shadow-md hover:-translate-y-0.5 border"
-                                        style={{ 
-                                            background: p.lightBg, 
-                                            color: p.color,
-                                            borderColor: `${p.color}15`
-                                        }}
-                                        onMouseEnter={(e) => {
-                                            e.currentTarget.style.background = p.color;
-                                            e.currentTarget.style.color = '#fff';
-                                            e.currentTarget.style.borderColor = p.color;
-                                        }}
-                                        onMouseLeave={(e) => {
-                                            e.currentTarget.style.background = p.lightBg;
-                                            e.currentTarget.style.color = p.color;
-                                            e.currentTarget.style.borderColor = `${p.color}15`;
-                                        }}>
-                                        <span>Learn More & Enquire</span>
-                                        <span className="material-symbols-outlined text-[14px]">arrow_forward</span>
-                                    </a>
+                                        {/* CTA Button */}
+                                        <a href="/contact" className="w-full py-3 px-4 rounded-xl font-bold text-xs flex items-center justify-center gap-2 transition-all duration-300 shadow-sm hover:shadow-md hover:-translate-y-0.5 border"
+                                            style={{ 
+                                                background: p.lightBg, 
+                                                color: p.color,
+                                                borderColor: `${p.color}15`
+                                            }}
+                                            onMouseEnter={(e) => {
+                                                e.currentTarget.style.background = p.color;
+                                                e.currentTarget.style.color = '#fff';
+                                                e.currentTarget.style.borderColor = p.color;
+                                            }}
+                                            onMouseLeave={(e) => {
+                                                e.currentTarget.style.background = p.lightBg;
+                                                e.currentTarget.style.color = p.color;
+                                                e.currentTarget.style.borderColor = `${p.color}15`;
+                                            }}>
+                                            <span>Learn More & Enquire</span>
+                                            <span className="material-symbols-outlined text-[14px]">arrow_forward</span>
+                                        </a>
+                                    </div>
                                 </div>
                             </div>
                         ))}
