@@ -204,6 +204,11 @@ export const Campus = () => {
                                     <span className="material-symbols-outlined text-[17px]">call</span>
                                     94433 78854
                                 </a>
+                                <a href="tel:+916383121230"
+                                    className="inline-flex items-center gap-2 px-5 py-3 rounded-full font-bold text-sm text-white border border-white/20 hover:bg-white/10 transition-all">
+                                    <span className="material-symbols-outlined text-[17px]">call</span>
+                                    63831 21230
+                                </a>
                             </div>
                         </div>
                     </div>

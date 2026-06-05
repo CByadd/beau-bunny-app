@@ -112,21 +112,21 @@ export const Admissions = () => {
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
                         {[
                             {
-                                icon: '📍',
+                                icon: 'location_on',
                                 title: 'Our Address',
                                 lines: ['72/B Indira Nagar 3rd Cross Road,', 'Near Law College, Salem - 636008'],
                                 color: '#ec4899',
                                 action: null
                             },
                             {
-                                icon: '📞',
+                                icon: 'phone_in_talk',
                                 title: 'Call / WhatsApp',
                                 lines: ['94433 78854', '63831 21230'],
                                 color: '#10b981',
                                 action: { label: 'Call Now', href: 'tel:+919443378854' }
                             },
                             {
-                                icon: '🕐',
+                                icon: 'schedule',
                                 title: 'School Hours',
                                 lines: ['Monday – Friday', '9:30 AM – 2:00 PM'],
                                 color: '#3b82f6',
@@ -134,9 +134,11 @@ export const Admissions = () => {
                             },
                         ].map((c, i) => (
                             <div key={i} className="reveal bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-8 text-center hover:bg-white/15 transition-all duration-300 hover:-translate-y-1" style={{ animationDelay: `${i * 0.1}s` }}>
-                                <div className="w-16 h-16 rounded-2xl flex items-center justify-center text-3xl mx-auto mb-5 border border-white/20"
+                                <div className="w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-5 border border-white/20"
                                     style={{ background: c.color + '25' }}>
-                                    {c.icon}
+                                    <span className="material-symbols-outlined text-[28px]" style={{ color: c.color, fontVariationSettings: "'FILL' 1" }}>
+                                        {c.icon}
+                                    </span>
                                 </div>
                                 <h4 className="font-black text-white uppercase tracking-wider text-xs mb-3">{c.title}</h4>
                                 {c.lines.map((line, j) => (
@@ -162,6 +164,10 @@ export const Admissions = () => {
                         <a href="tel:+919443378854" className="btn-primary">
                             <span className="material-symbols-outlined text-[18px]">phone</span>
                             Call: 94433 78854
+                        </a>
+                        <a href="tel:+916383121230" className="btn-primary">
+                            <span className="material-symbols-outlined text-[18px]">phone</span>
+                            Call: 63831 21230
                         </a>
                         <a href="https://maps.google.com/?q=Indira+Nagar+Salem+Tamil+Nadu" target="_blank" className="btn-secondary">
                             <span className="material-symbols-outlined text-[18px] text-blue-500">map</span>

@@ -36,7 +36,7 @@ export const Footer = () => (
                         A TNED approved, Smart Kindergarten powered play school in Indira Nagar, Salem.
                         Backed by 30 years of excellence through Sai Kids Academy, Ammapet.
                     </p>
-                    <div className="flex gap-3">
+                    <div className="flex flex-wrap gap-3">
                         <a href="https://wa.me/919443378854" target="_blank"
                             className="flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold text-white transition-all hover:-translate-y-0.5"
                             style={{ background: 'linear-gradient(135deg, #25D366, #128C7E)' }}>
@@ -49,6 +49,11 @@ export const Footer = () => (
                             className="flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold text-white border border-white/20 hover:bg-white/10 transition-all hover:-translate-y-0.5">
                             <span className="material-symbols-outlined text-[16px]">phone</span>
                             94433 78854
+                        </a>
+                        <a href="tel:+916383121230"
+                            className="flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold text-white border border-white/20 hover:bg-white/10 transition-all hover:-translate-y-0.5">
+                            <span className="material-symbols-outlined text-[16px]">phone</span>
+                            63831 21230
                         </a>
                     </div>
                 </div>
