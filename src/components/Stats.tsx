@@ -8,6 +8,16 @@ const stats = [
     { value: 'Smart', label: 'Curriculum Powered', icon: 'auto_awesome', color: '#FF5C5C', glow: 'rgba(255, 92, 92, 0.3)' },
 ];
 
+// Pre-computed once at module load — avoids Math.random() on every render
+const STARS = Array.from({ length: 30 }, () => ({
+    width: Math.random() * 3 + 1,
+    top: Math.random() * 100,
+    left: Math.random() * 100,
+    opacity: Math.random() * 0.6 + 0.2,
+    duration: 2 + Math.random() * 3,
+    delay: Math.random() * 3,
+}));
+
 export const Stats = () => {
     const sectionRef = useRef<HTMLElement>(null);
 
@@ -35,18 +45,18 @@ export const Stats = () => {
             style={{ background: 'linear-gradient(135deg, #001a3a 0%, #002546 40%, #0d1f3c 70%, #1a0533 100%)' }}>
             {/* Stars background */}
             <div className="absolute inset-0 overflow-hidden pointer-events-none">
-                {Array.from({ length: 30 }).map((_, i) => (
+                {STARS.map((star, i) => (
                     <div
                         key={i}
                         className="absolute rounded-full bg-white"
                         style={{
-                            width: Math.random() * 3 + 1 + 'px',
-                            height: Math.random() * 3 + 1 + 'px',
-                            top: Math.random() * 100 + '%',
-                            left: Math.random() * 100 + '%',
-                            opacity: Math.random() * 0.6 + 0.2,
-                            animation: `sparkle-anim ${2 + Math.random() * 3}s ease-in-out infinite`,
-                            animationDelay: Math.random() * 3 + 's',
+                            width: star.width + 'px',
+                            height: star.width + 'px',
+                            top: star.top + '%',
+                            left: star.left + '%',
+                            opacity: star.opacity,
+                            animation: `sparkle-anim ${star.duration}s ease-in-out infinite`,
+                            animationDelay: star.delay + 's',
                         }}
                     />
                 ))}

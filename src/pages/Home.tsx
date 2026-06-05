@@ -1,16 +1,20 @@
-import { useRef } from 'react';
+import { useRef, lazy, Suspense } from 'react';
 import { Link } from 'react-router-dom';
 import { SmoothImage } from '../components/SmoothImage';
 import heroAnimals from '../assets/hero-animals.webp';
 import tnedIcon from '../assets/tned-icon.webp';
-import { Curriculum } from '../components/Curriculum';
-import { Stats } from '../components/Stats';
-import { Day } from '../components/Day';
-import { About } from './About';
-import { Programs } from './Programs';
-import { Campus } from './Campus';
-import { Admissions } from './Admissions';
-import { Gallery } from '../components/Gallery';
+
+// Below-fold sections — lazy loaded to reduce initial bundle & TBT
+const Curriculum = lazy(() => import('../components/Curriculum').then(m => ({ default: m.Curriculum })));
+const Stats = lazy(() => import('../components/Stats').then(m => ({ default: m.Stats })));
+const Day = lazy(() => import('../components/Day').then(m => ({ default: m.Day })));
+const About = lazy(() => import('./About').then(m => ({ default: m.About })));
+const Programs = lazy(() => import('./Programs').then(m => ({ default: m.Programs })));
+const Campus = lazy(() => import('./Campus').then(m => ({ default: m.Campus })));
+const Admissions = lazy(() => import('./Admissions').then(m => ({ default: m.Admissions })));
+const Gallery = lazy(() => import('../components/Gallery').then(m => ({ default: m.Gallery })));
+
+const SectionFallback = () => <div style={{ minHeight: '200px' }} />;
 
 const WhatsAppIcon = () => (
     <svg width="17" height="17" viewBox="0 0 24 24" fill="white" style={{ flexShrink: 0 }}>
@@ -270,14 +274,14 @@ export const Home = () => {
                 </div>
             </section>
 
-            <Programs />
-            <Curriculum />
-            <Stats />
-            <Day />
-            <Campus />
-            <Gallery />
-            <About />
-            <Admissions />
+            <Suspense fallback={<SectionFallback />}><Programs /></Suspense>
+            <Suspense fallback={<SectionFallback />}><Curriculum /></Suspense>
+            <Suspense fallback={<SectionFallback />}><Stats /></Suspense>
+            <Suspense fallback={<SectionFallback />}><Day /></Suspense>
+            <Suspense fallback={<SectionFallback />}><Campus /></Suspense>
+            <Suspense fallback={<SectionFallback />}><Gallery /></Suspense>
+            <Suspense fallback={<SectionFallback />}><About /></Suspense>
+            <Suspense fallback={<SectionFallback />}><Admissions /></Suspense>
         </div>
     );
 };

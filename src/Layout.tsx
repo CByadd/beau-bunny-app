@@ -2,52 +2,54 @@ import React, { useEffect } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
-import Lenis from 'lenis';
-
-// Import local assets for preloading
-import heroAnimals from './assets/hero-animals.webp';
-
-const CRITICAL_IMAGES = [
-  'https://res.cloudinary.com/dvmuf6jfj/image/upload/q_auto,f_auto/v1780554525/Bea%20Bunny/w8kmzk1xhshkpmcrei4k.png', // logo
-  heroAnimals
-];
 
 export const Layout: React.FC = () => {
   const { pathname } = useLocation();
 
   useEffect(() => {
-    // Initialize Lenis smooth scrolling
-    const lenis = new Lenis({
-      duration: 1.2,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      orientation: 'vertical',
-      gestureOrientation: 'vertical',
-      smoothWheel: true,
-      wheelMultiplier: 1,
-      touchMultiplier: 1.5,
-    });
+    // Defer Lenis initialization until after first paint to avoid blocking TBT
+    const initLenis = () => {
+      import('lenis').then(({ default: Lenis }) => {
+        const lenis = new Lenis({
+          duration: 1.2,
+          easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+          orientation: 'vertical',
+          gestureOrientation: 'vertical',
+          smoothWheel: true,
+          wheelMultiplier: 1,
+          touchMultiplier: 1.5,
+        });
 
-    // RAF loop for Lenis
-    let rafId: number;
-    function raf(time: number) {
-      lenis.raf(time);
-      rafId = requestAnimationFrame(raf);
+        let rafId: number;
+        function raf(time: number) {
+          lenis.raf(time);
+          rafId = requestAnimationFrame(raf);
+        }
+        rafId = requestAnimationFrame(raf);
+        (window as any).lenis = lenis;
+        (window as any)._lenisRafId = rafId;
+      });
+    };
+
+    // Use requestIdleCallback when available, fallback to setTimeout
+    if ('requestIdleCallback' in window) {
+      (window as any)._lenisIdleId = requestIdleCallback(initLenis, { timeout: 2000 });
+    } else {
+      (window as any)._lenisTimeoutId = setTimeout(initLenis, 200);
     }
-    rafId = requestAnimationFrame(raf);
-
-    // Expose Lenis instance globally for route changes / external actions
-    (window as any).lenis = lenis;
-
-    // Preload critical above-the-fold assets only
-    CRITICAL_IMAGES.forEach((src) => {
-      const img = new Image();
-      img.src = src;
-    });
 
     return () => {
-      cancelAnimationFrame(rafId);
-      lenis.destroy();
-      (window as any).lenis = null;
+      if ('cancelIdleCallback' in window && (window as any)._lenisIdleId) {
+        cancelIdleCallback((window as any)._lenisIdleId);
+      }
+      clearTimeout((window as any)._lenisTimeoutId);
+      if ((window as any)._lenisRafId) {
+        cancelAnimationFrame((window as any)._lenisRafId);
+      }
+      if ((window as any).lenis) {
+        (window as any).lenis.destroy();
+        (window as any).lenis = null;
+      }
     };
   }, []);
 
