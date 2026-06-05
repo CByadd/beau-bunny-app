@@ -2,12 +2,13 @@ import { lazy, Suspense, useEffect } from 'react';
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import { Layout } from './Layout';
 import { Home } from './pages/Home';
-
-const Programs = lazy(() => import('./pages/Programs').then(m => ({ default: m.Programs })));
+// These are also used in Home.tsx so they're already in the main bundle — static import
+import { Programs } from './pages/Programs';
+import { Admissions } from './pages/Admissions';
+import { Campus } from './pages/Campus';
+import { About } from './pages/About';
+// CurriculumPage is NOT used on the homepage — genuinely lazy-loadable
 const CurriculumPage = lazy(() => import('./pages/Curriculum').then(m => ({ default: m.CurriculumPage })));
-const Admissions = lazy(() => import('./pages/Admissions').then(m => ({ default: m.Admissions })));
-const Campus = lazy(() => import('./pages/Campus').then(m => ({ default: m.Campus })));
-const About = lazy(() => import('./pages/About').then(m => ({ default: m.About })));
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -34,12 +35,12 @@ function App() {
       <Routes>
         <Route path="/" element={<Layout />}>
           <Route index element={<Home />} />
-          <Route path="programs" element={<Suspense fallback={<PageFallback />}><Programs /></Suspense>} />
+          <Route path="programs" element={<Programs />} />
           <Route path="curriculum" element={<Suspense fallback={<PageFallback />}><CurriculumPage /></Suspense>} />
-          <Route path="admissions" element={<Suspense fallback={<PageFallback />}><Admissions /></Suspense>} />
-          <Route path="contact" element={<Suspense fallback={<PageFallback />}><Admissions /></Suspense>} />
-          <Route path="campus" element={<Suspense fallback={<PageFallback />}><Campus /></Suspense>} />
-          <Route path="about" element={<Suspense fallback={<PageFallback />}><About /></Suspense>} />
+          <Route path="admissions" element={<Admissions />} />
+          <Route path="contact" element={<Admissions />} />
+          <Route path="campus" element={<Campus />} />
+          <Route path="about" element={<About />} />
         </Route>
       </Routes>
     </BrowserRouter>
@@ -47,4 +48,3 @@ function App() {
 }
 
 export default App;
-
