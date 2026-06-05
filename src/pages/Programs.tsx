@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { SmoothImage } from '../components/SmoothImage';
 
 const programs = [
     {
@@ -161,8 +162,9 @@ export const Programs = () => {
                                 {/* Image header */}
                                 <div className="relative aspect-[4/3] w-full overflow-hidden rounded-t-[2rem]" style={{ background: p.lightBg, transform: 'translateZ(0)' }}>
                                     {p.img ? (
-                                        <img src={p.img} alt={p.title}
+                                        <SmoothImage src={p.img} alt={p.title}
                                             className="w-full h-[calc(100%+2px)] -mt-[1px] object-cover transition-transform duration-500 group-hover:scale-105 will-change-transform"
+                                            containerClassName="w-full h-full"
                                             style={{ transform: 'translateZ(0)' }} />
                                     ) : (
                                         <div className="absolute inset-0 flex items-center justify-center">

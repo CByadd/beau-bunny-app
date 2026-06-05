@@ -865,9 +865,14 @@
         box-shadow: 0 8px 32px rgba(0,37,70,0.1), 0 1px 4px rgba(0,0,0,0.04);
     }
     .hero-float-top-left    { top: 10%; left: -10px; }
-    .hero-float-top-right   { top: 25%; right: -10px; }
-    .hero-float-bottom-right { bottom: 22%; right: -8px; }
-    .hero-float-bottom-left  { bottom: 12%; left: -10px; }
+    .hero-float-top-right   { top: 15%; right: -10px; }
+    .hero-float-bottom-right { bottom: -15%; right: -8px; }
+    .hero-float-bottom-left  { bottom: -18%; left: -10px; }
+    @media (min-width: 768px) {
+        .hero-float-top-right   { top: 25%; }
+        .hero-float-bottom-right { bottom: 22%; }
+        .hero-float-bottom-left  { bottom: 12%; }
+    }
     @media (min-width: 1280px) {
         .hero-float-top-left    { left: -28px; }
         .hero-float-top-right   { right: -28px; }
@@ -913,11 +918,16 @@
         bottom: 24px;
         left: 50%;
         transform: translateX(-50%);
-        display: flex;
+        display: none;
         flex-direction: column;
         align-items: center;
         gap: 6px;
         z-index: 10;
+    }
+    @media (min-width: 768px) {
+        .hero-scroll-cue {
+            display: flex;
+        }
     }
     .hero-scroll-mouse {
         width: 22px;
@@ -971,3 +981,26 @@
         80% { transform: translateY(0); opacity: 1; }
     }
 }
+
+/* Lenis Smooth Scroll Custom Styles */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis-smooth iframe {
+  pointer-events: none;
+}
+

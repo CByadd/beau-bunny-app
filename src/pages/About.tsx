@@ -161,14 +161,14 @@ export const About = () => {
                             { emoji: '🏫', title: 'Tuition Centre Pioneer', desc: 'Three decades of establishing Sai Kids Tuition Centre — a Salem landmark since the 1990s', color: '#9333ea', bg: 'linear-gradient(135deg, #f5f3ff, #ede9fe)' },
                             { emoji: '👧', title: '20,000+ Children Trained', desc: 'Three decades of teaching, mentoring and transforming young lives across Salem', color: '#10b981', bg: 'linear-gradient(135deg, #ecfdf5, #d1fae5)' },
                         ].map((item, i) => (
-                            <div key={i} className="reveal text-center group" style={{ animationDelay: `${i * 0.1}s` }}>
-                                <div className="bg-white rounded-3xl p-6 shadow-md border border-gray-100 hover:shadow-xl hover:-translate-y-2 transition-all duration-300">
-                                    <div className="w-16 h-16 rounded-2xl flex items-center justify-center text-3xl mx-auto mb-4 shadow-inner group-hover:scale-110 transition-transform"
+                            <div key={i} className="reveal text-center group flex flex-col h-full" style={{ animationDelay: `${i * 0.1}s` }}>
+                                <div className="bg-white rounded-3xl p-6 shadow-md border border-gray-100 hover:shadow-xl hover:-translate-y-2 transition-all duration-300 flex flex-col items-center h-full flex-1">
+                                    <div className="w-16 h-16 rounded-2xl flex items-center justify-center text-3xl mx-auto mb-4 shadow-inner group-hover:scale-110 transition-transform flex-shrink-0"
                                         style={{ background: item.bg }}>
                                         {item.emoji}
                                     </div>
                                     <h4 className="font-black text-[#002546] mb-2" style={{ fontFamily: "'Baloo 2', cursive" }}>{item.title}</h4>
-                                    <p className="text-xs text-gray-500 leading-relaxed">{item.desc}</p>
+                                    <p className="text-xs text-gray-500 leading-relaxed flex-grow">{item.desc}</p>
                                 </div>
                             </div>
                         ))}

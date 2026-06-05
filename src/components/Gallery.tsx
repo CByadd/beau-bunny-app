@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { SmoothImage } from './SmoothImage';
 import img2 from '../assets/IMG-20260604-WA0002.jpg';
 import img3 from '../assets/IMG-20260604-WA0003.jpg';
 import img8 from '../assets/IMG-20260604-WA0008.jpg';
@@ -88,11 +89,11 @@ export const Gallery = () => {
                             className={`reveal group cursor-pointer overflow-hidden rounded-3xl border border-gray-100/50 shadow-md hover:shadow-xl transition-all duration-300 relative ${img.span}`}
                             style={{ animationDelay: `${i * 0.08}s` }}
                         >
-                            <img
+                            <SmoothImage
                                 src={img.src}
                                 alt={`Gallery image ${i + 1}`}
                                 className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                                loading="lazy"
+                                containerClassName="w-full h-full"
                             />
                             {/* Zoom Icon Overlay */}
                             <div className="absolute inset-0 bg-black/25 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">

@@ -2,10 +2,10 @@ import { useEffect, useRef } from 'react';
 import tnedIcon from '../assets/tned-icon.png';
 
 const stats = [
-    { value: '30+', label: 'Years in Education', icon: '🏆', color: '#F4D03F', glow: 'rgba(244, 208, 63, 0.3)' },
-    { value: '20K+', label: 'Children Nurtured', icon: '👧', color: '#FF9F1C', glow: 'rgba(255, 159, 28, 0.3)' },
-    { value: 'TNED', label: 'Govt. Approved', icon: '✅', color: '#00E5FF', glow: 'rgba(0, 229, 255, 0.3)' },
-    { value: 'Smart', label: 'Curriculum Powered', icon: '🌟', color: '#FF5C5C', glow: 'rgba(255, 92, 92, 0.3)' },
+    { value: '30+', label: 'Years in Education', icon: 'workspace_premium', color: '#F4D03F', glow: 'rgba(244, 208, 63, 0.3)' },
+    { value: '20K+', label: 'Children Nurtured', icon: 'group', color: '#FF9F1C', glow: 'rgba(255, 159, 28, 0.3)' },
+    { value: 'TNED', label: 'Govt. Approved', icon: 'verified', color: '#00E5FF', glow: 'rgba(0, 229, 255, 0.3)' },
+    { value: 'Smart', label: 'Curriculum Powered', icon: 'auto_awesome', color: '#FF5C5C', glow: 'rgba(255, 92, 92, 0.3)' },
 ];
 
 export const Stats = () => {
@@ -91,9 +91,13 @@ export const Stats = () => {
                                         boxShadow: `0 0 40px ${s.glow}`
                                     }}>
                                     {s.label === 'Govt. Approved' ? (
-                                        <img src={tnedIcon} className="w-8 h-8 object-contain mb-1" alt="TNED Approved Logo" />
+                                        <div className="w-8 h-8 rounded-full bg-white flex items-center justify-center p-1 mb-1 shadow-sm">
+                                            <img src={tnedIcon} className="w-full h-full object-contain" alt="TNED Approved Logo" />
+                                        </div>
                                     ) : (
-                                        <div className="text-3xl mb-1">{s.icon}</div>
+                                        <span className="material-symbols-outlined text-[28px] mb-1" style={{ color: s.color, fontVariationSettings: "'FILL' 1" }}>
+                                            {s.icon}
+                                        </span>
                                     )}
                                     <div className="stat-number font-black text-xl leading-none" style={{ color: s.color, fontFamily: "'Baloo 2', cursive" }}>
                                         {s.value}
@@ -108,7 +112,9 @@ export const Stats = () => {
                 {/* Trust bar */}
                 <div className="mt-16 p-6 rounded-2xl border border-white/10 bg-white/5 backdrop-blur-sm flex flex-col md:flex-row items-center gap-6 justify-between">
                     <div className="flex items-center gap-4">
-                        <div className="text-4xl">🏫</div>
+                        <div className="w-12 h-12 rounded-xl bg-white/10 border border-white/10 flex items-center justify-center flex-shrink-0">
+                            <span className="material-symbols-outlined text-orange-400 text-[26px]" style={{ fontVariationSettings: "'FILL' 1" }}>school</span>
+                        </div>
                         <div>
                             <div className="font-black text-white text-lg" style={{ fontFamily: "'Baloo 2', cursive" }}>Sai Kids Academy, Ammapet</div>
                             <div className="text-blue-300 text-sm">The legacy continues at Beau Bunnys Play School</div>
@@ -116,16 +122,18 @@ export const Stats = () => {
                     </div>
                     <div className="flex gap-4 flex-wrap justify-center">
                         {[
-                            { icon: '🛡️', label: 'TNED Licensed' },
-                            { icon: '📜', label: 'MA, M.Ed, M.Phil' },
-                            { icon: '🏆', label: 'PAMA USA Award' },
-                            { icon: '✍️', label: "Salem's 1st Handwriting Centre" },
+                            { icon: 'shield', label: 'TNED Licensed' },
+                            { icon: 'history_edu', label: 'MA, M.Ed, M.Phil' },
+                            { icon: 'workspace_premium', label: 'PAMA USA Award' },
+                            { icon: 'draw', label: "Salem's 1st Handwriting Centre" },
                         ].map((t, i) => (
                             <div key={i} className="flex items-center gap-2 px-3 py-2 rounded-xl bg-white/10 border border-white/10">
                                 {t.label === 'TNED Licensed' ? (
-                                    <img src={tnedIcon} className="w-5 h-5 object-contain" alt="TNED Licensed Logo" />
+                                    <div className="w-5 h-5 rounded-full bg-white flex items-center justify-center p-0.5 shadow-sm">
+                                        <img src={tnedIcon} className="w-full h-full object-contain" alt="TNED Licensed Logo" />
+                                    </div>
                                 ) : (
-                                    <span className="text-lg">{t.icon}</span>
+                                    <span className="material-symbols-outlined text-blue-300 text-[18px]" style={{ fontVariationSettings: "'FILL' 1" }}>{t.icon}</span>
                                 )}
                                 <span className="text-xs font-bold text-blue-100">{t.label}</span>
                             </div>

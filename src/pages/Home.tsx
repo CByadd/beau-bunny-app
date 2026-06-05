@@ -1,5 +1,6 @@
-import { useEffect, useRef } from 'react';
+import { useRef } from 'react';
 import { Link } from 'react-router-dom';
+import { SmoothImage } from '../components/SmoothImage';
 import heroAnimals from '../assets/hero-animals.png';
 import tnedIcon from '../assets/tned-icon.png';
 import { Curriculum } from '../components/Curriculum';
@@ -19,6 +20,8 @@ const WhatsAppIcon = () => (
 
 export const Home = () => {
     const heroRef = useRef<HTMLDivElement>(null);
+    const currentYear = new Date().getFullYear();
+    const nextYearShort = (currentYear + 1).toString().slice(-2);
 
     return (
         <div className="flex-grow w-full flex flex-col">
@@ -52,7 +55,7 @@ export const Home = () => {
                                         <span className="animate-ping absolute inset-0 rounded-full bg-emerald-400 opacity-60"></span>
                                         <span className="relative rounded-full w-2 h-2 bg-emerald-400 block"></span>
                                     </span>
-                                    Admissions Open &mdash; 2025&ndash;26
+                                    Admissions Open &mdash; {currentYear}&ndash;{nextYearShort}
                                 </span>
                             </div>
 
@@ -109,7 +112,7 @@ export const Home = () => {
                                     <span className="material-symbols-outlined" style={{ fontSize: '19px' }}>calendar_month</span>
                                     Book a Free Visit
                                 </Link>
-                                <a href="https://wa.me/919443378854" target="_blank" className="hero-btn-whatsapp">
+                                <a href="https://wa.me/916383121230" target="_blank" className="hero-btn-whatsapp">
                                     <WhatsAppIcon />
                                     WhatsApp Us
                                 </a>
@@ -144,7 +147,7 @@ export const Home = () => {
 
                             {/* Hero image — transparent PNG floats freely */}
                             <div className="hero-img-wrap animate-fade-in-up" style={{ animationDelay: '0.15s' }}>
-                                <img
+                                <SmoothImage
                                     src={heroAnimals}
                                     alt="Cute cartoon animals welcoming you to Beau Bunnys Playschool"
                                     className="hero-animal-img"

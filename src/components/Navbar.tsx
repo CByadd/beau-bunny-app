@@ -68,7 +68,7 @@ export const Navbar = () => {
 
                     {/* CTA Buttons */}
                     <div className="hidden md:flex items-center gap-2.5">
-                        <a href="https://wa.me/919443378854" target="_blank"
+                        <a href="https://wa.me/916383121230" target="_blank"
                             className="flex items-center justify-center gap-2 h-[40px] w-[130px] rounded-xl font-bold text-xs text-white transition-all hover:-translate-y-0.5 shadow-[0_4px_12px_rgba(37,211,102,0.25)] hover:shadow-[0_6px_20px_rgba(37,211,102,0.35)]"
                             style={{ background: 'linear-gradient(135deg, #25D366, #128C7E)' }}>
                             <svg width="15" height="15" viewBox="0 0 24 24" fill="white" className="flex-shrink-0">
@@ -87,42 +87,52 @@ export const Navbar = () => {
                     {/* Mobile menu toggle */}
                     <button
                         onClick={() => setMobileOpen(!mobileOpen)}
-                        className="lg:hidden p-2 rounded-xl bg-gray-50 border border-gray-100 text-gray-700 outline-none focus:outline-none focus:ring-0 active:bg-gray-100"
+                        className="lg:hidden w-11 h-11 rounded-full bg-gray-50 border border-gray-100 text-gray-700 flex items-center justify-center outline-none focus:outline-none focus:ring-0 active:bg-gray-100"
                     >
-                        <span className="material-symbols-outlined text-[20px]">{mobileOpen ? 'close' : 'menu'}</span>
+                        <span className="material-symbols-outlined text-[22px]">{mobileOpen ? 'close' : 'menu'}</span>
                     </button>
                 </div>
 
-                {/* Mobile Menu */}
-                {mobileOpen && (
-                    <div className="lg:hidden absolute top-full left-0 right-0 bg-white/98 backdrop-blur-xl shadow-2xl border-t border-gray-100 p-5 flex flex-col gap-3 z-50">
-                        {navLinks.map((link) => (
-                            <Link
-                                key={link.path}
-                                to={link.path}
-                                onClick={() => setMobileOpen(false)}
-                                className={`py-3 px-4 rounded-xl font-bold text-sm transition-all ${
-                                    isActive(link.path)
-                                        ? 'bg-orange-50 text-orange-600'
-                                        : 'text-gray-700 hover:bg-gray-50'
-                                }`}
-                            >
-                                {link.label}
-                            </Link>
-                        ))}
-                        <div className="flex gap-3 mt-2">
-                            <a href="https://wa.me/919443378854" className="flex-1 text-center py-3 rounded-xl font-bold text-sm text-white"
-                                style={{ background: 'linear-gradient(135deg, #25D366, #128C7E)' }}>
-                                WhatsApp
-                            </a>
-                            <Link to="/contact" onClick={() => setMobileOpen(false)}
-                                className="flex-1 text-center py-3 rounded-xl font-bold text-sm text-white"
-                                style={{ background: 'linear-gradient(135deg, #FF9F1C, #FF7043)' }}>
-                                Book a Visit
-                            </Link>
-                        </div>
+            {/* Backdrop overlay to close menu on click outside */}
+            {mobileOpen && (
+                <div 
+                    className="fixed inset-0 bg-black/5 backdrop-blur-[1px] z-40 lg:hidden" 
+                    onClick={() => setMobileOpen(false)}
+                />
+            )}
+
+            {/* Mobile Menu */}
+            <div className={`lg:hidden absolute top-[calc(100%+12px)] left-4 right-4 bg-white/95 backdrop-blur-2xl shadow-[0_24px_50px_rgba(0,37,70,0.18)] border border-white/60 rounded-2xl p-6 flex flex-col gap-3 z-50 transition-all duration-300 origin-top ${
+                mobileOpen 
+                    ? 'opacity-100 translate-y-0 scale-100 pointer-events-auto' 
+                    : 'opacity-0 -translate-y-4 scale-95 pointer-events-none'
+            }`}>
+                    {navLinks.map((link) => (
+                        <Link
+                            key={link.path}
+                            to={link.path}
+                            onClick={() => setMobileOpen(false)}
+                            className={`py-3 px-4 rounded-xl font-bold text-sm transition-all ${
+                                isActive(link.path)
+                                    ? 'bg-orange-50 text-orange-600'
+                                    : 'text-gray-700 hover:bg-gray-50'
+                            }`}
+                        >
+                            {link.label}
+                        </Link>
+                    ))}
+                    <div className="flex gap-3 mt-2">
+                        <a href="https://wa.me/916383121230" className="flex-1 text-center py-3 rounded-xl font-bold text-sm text-white"
+                            style={{ background: 'linear-gradient(135deg, #25D366, #128C7E)' }}>
+                            WhatsApp
+                        </a>
+                        <Link to="/contact" onClick={() => setMobileOpen(false)}
+                            className="flex-1 text-center py-3 rounded-xl font-bold text-sm text-white"
+                            style={{ background: 'linear-gradient(135deg, #FF9F1C, #FF7043)' }}>
+                            Book a Visit
+                        </Link>
                     </div>
-                )}
+                </div>
             </header>
         </>
     );

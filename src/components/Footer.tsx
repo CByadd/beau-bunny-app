@@ -37,7 +37,7 @@ export const Footer = () => (
                         Backed by 30 years of excellence through Sai Kids Academy, Ammapet.
                     </p>
                     <div className="flex flex-wrap gap-3">
-                        <a href="https://wa.me/919443378854" target="_blank"
+                        <a href="https://wa.me/916383121230" target="_blank"
                             className="flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold text-white transition-all hover:-translate-y-0.5"
                             style={{ background: 'linear-gradient(135deg, #25D366, #128C7E)' }}>
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="white">
@@ -83,15 +83,15 @@ export const Footer = () => (
                     <h4 className="font-black text-white mb-5 text-sm uppercase tracking-wider">Contact</h4>
                     <div className="flex flex-col gap-4">
                         <div className="flex items-start gap-3">
-                            <span className="text-xl flex-shrink-0">📍</span>
+                            <span className="material-symbols-outlined text-orange-400 text-[20px] flex-shrink-0" style={{ fontVariationSettings: "'FILL' 1" }}>location_on</span>
                             <p className="text-blue-200 text-sm">72/B Indira Nagar 3rd Cross Road,<br />Near Law College, Salem - 636008</p>
                         </div>
                         <div className="flex items-center gap-3">
-                            <span className="text-xl">📞</span>
+                            <span className="material-symbols-outlined text-emerald-400 text-[20px] flex-shrink-0" style={{ fontVariationSettings: "'FILL' 1" }}>phone_in_talk</span>
                             <p className="text-blue-200 text-sm">94433 78854 / 63831 21230</p>
                         </div>
                         <div className="flex items-center gap-3">
-                            <span className="text-xl">🕐</span>
+                            <span className="material-symbols-outlined text-blue-400 text-[20px] flex-shrink-0" style={{ fontVariationSettings: "'FILL' 1" }}>schedule</span>
                             <p className="text-blue-200 text-sm">Mon–Fri: 9:30 AM – 2:00 PM</p>
                         </div>
                     </div>
@@ -103,17 +103,21 @@ export const Footer = () => (
                 {/* Trust badges */}
                 <div className="flex flex-wrap gap-3 justify-center mb-8">
                     {[
-                        { icon: '🏛️', label: 'TNED Approved' },
-                        { icon: '📜', label: 'Smart Kindergarten' },
-                        { icon: '⭐', label: '30+ Years' },
-                        { icon: '🛡️', label: 'Safe & Secure' },
-                        { icon: '📱', label: 'Daily Updates' },
+                        { icon: 'verified', label: 'TNED Approved' },
+                        { icon: 'school', label: 'Smart Kindergarten' },
+                        { icon: 'workspace_premium', label: '30+ Years' },
+                        { icon: 'shield', label: 'Safe & Secure' },
+                        { icon: 'photo_camera', label: 'Daily Updates' },
                     ].map((b, i) => (
                         <div key={i} className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/8 border border-white/10 text-xs text-blue-200 font-bold">
                             {b.label === 'TNED Approved' ? (
-                                <img src={tnedIcon} className="w-4 h-4 object-contain" alt="TNED logo" />
+                                <div className="w-5 h-5 rounded-full bg-white flex items-center justify-center p-0.5 shadow-sm">
+                                    <img src={tnedIcon} className="w-full h-full object-contain" alt="TNED logo" />
+                                </div>
                             ) : (
-                                <span className="text-sm">{b.icon}</span>
+                                <span className="material-symbols-outlined text-[16px]" style={{ fontVariationSettings: "'FILL' 1" }}>
+                                    {b.icon}
+                                </span>
                             )}
                             {b.label}
                         </div>
@@ -135,7 +139,7 @@ export const Footer = () => (
                         ))}
                     </div>
                     <p className="font-medium">
-                        © 2025 Beau Bunnys Play School • Salem, Tamil Nadu
+                        © {new Date().getFullYear()} Beau Bunnys Play School • Salem, Tamil Nadu
                     </p>
                     <p className="font-medium">
                         Affiliated: Smart Kindergarten (Learnware Solutions)
