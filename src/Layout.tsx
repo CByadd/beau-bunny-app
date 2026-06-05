@@ -54,7 +54,7 @@ export const Layout: React.FC = () => {
   }, []);
 
   useEffect(() => {
-    const observer = new IntersectionObserver(
+    const intersectionObserver = new IntersectionObserver(
       (entries) => {
         entries.forEach((e) => {
           if (e.isIntersecting) {
@@ -65,13 +65,26 @@ export const Layout: React.FC = () => {
       { threshold: 0.1 }
     );
 
-    const timer = setTimeout(() => {
-      document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
-    }, 100);
+    // Observe any .reveal elements currently in the DOM
+    const observeExisting = () => {
+      document.querySelectorAll('.reveal').forEach((el) => intersectionObserver.observe(el));
+    };
+
+    const timer = setTimeout(observeExisting, 100);
+
+    // Also watch for .reveal elements added later (e.g. from lazy-loaded pages)
+    const mutationObserver = new MutationObserver(() => {
+      document.querySelectorAll('.reveal:not(.visible)').forEach((el) => {
+        intersectionObserver.observe(el);
+      });
+    });
+
+    mutationObserver.observe(document.body, { childList: true, subtree: true });
 
     return () => {
       clearTimeout(timer);
-      observer.disconnect();
+      intersectionObserver.disconnect();
+      mutationObserver.disconnect();
     };
   }, [pathname]);
 
