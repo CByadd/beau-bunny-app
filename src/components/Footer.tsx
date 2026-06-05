@@ -24,7 +24,7 @@ export const Footer = () => (
                 {/* Brand */}
                 <div className="lg:col-span-2">
                     <div className="flex items-center gap-3 mb-6">
-                        <img src={logoImg} className="h-24 rounded-sm object-contain" alt="Beau Bunnys Logo" />
+                        <img src={logoImg} width={77} height={96} className="h-24 w-[77px] rounded-sm object-contain" alt="Beau Bunnys Logo" />
                         <div>
                             <div className="font-black text-white text-2xl" style={{ fontFamily: "'Baloo 2', cursive" }}>
                                 Beau Bunnys

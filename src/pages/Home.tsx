@@ -150,7 +150,8 @@ export const Home = () => {
                                 <SmoothImage
                                     src={heroAnimals}
                                     alt="Cute cartoon animals welcoming you to Beau Bunnys Playschool"
-                                    className="hero-animal-img"
+                                    className="hero-animal-img w-full h-auto"
+                                    containerClassName="w-full aspect-[1200/670]"
                                     draggable={false}
                                 />
                             </div>

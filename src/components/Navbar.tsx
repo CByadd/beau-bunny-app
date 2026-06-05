@@ -88,6 +88,7 @@ export const Navbar = () => {
                     <button
                         onClick={() => setMobileOpen(!mobileOpen)}
                         className="lg:hidden w-11 h-11 rounded-full bg-gray-50 border border-gray-100 text-gray-700 flex items-center justify-center outline-none focus:outline-none focus:ring-0 active:bg-gray-100"
+                        aria-label="Toggle Menu"
                     >
                         <span className="material-symbols-outlined text-[22px]">{mobileOpen ? 'close' : 'menu'}</span>
                     </button>
