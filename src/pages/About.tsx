@@ -201,10 +201,11 @@ export const About = () => {
                             {milestones.map((item, i) => (
                                 <div key={i} className="relative pl-20 reveal" style={{ animationDelay: `${i * 0.12}s` }}>
                                     {/* Timeline dot */}
-                                    <div className={`absolute left-0 w-16 h-16 rounded-2xl flex items-center justify-center text-2xl shadow-lg border-4 border-white ${item.highlight ? 'animate-pulse-ring' : ''}`}
+                                    <div className={`absolute left-0 w-16 h-16 rounded-2xl flex items-center justify-center text-2xl shadow-lg border-4 border-white z-10 ${item.highlight ? 'animate-pulse-ring' : ''}`}
                                         style={{
-                                            backgroundColor: '#ffffff',
-                                            background: item.highlight ? `linear-gradient(135deg, ${item.color}, #FF9F1C)` : `linear-gradient(135deg, ${item.color}30, ${item.color}15)`
+                                            background: item.highlight 
+                                                ? `linear-gradient(135deg, ${item.color}, #FF9F1C)` 
+                                                : `linear-gradient(135deg, ${item.color}30, ${item.color}15), #ffffff`
                                         }}>
                                         {item.icon}
                                     </div>

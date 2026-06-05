@@ -9,7 +9,7 @@ const programs = [
         color: '#dc2626',
         lightBg: '#fef2f2',
         borderColor: '#fca5a5',
-        img: 'https://res.cloudinary.com/dvmuf6jfj/image/upload/v1780207568/u2wi20iduko2tlyfhpa2.png',
+        img: 'https://res.cloudinary.com/dvmuf6jfj/image/upload/v1780558519/Bea%20Bunny/hfh7ccbdcjeqd9qssnb9.png',
         tag: 'Most Loved',
         features: ['Sensory Play', 'Rhymes & Music', 'Social Bonding'],
         number: '01',
@@ -22,7 +22,7 @@ const programs = [
         color: '#ea580c',
         lightBg: '#fff7ed',
         borderColor: '#fdba74',
-        img: 'https://res.cloudinary.com/dvmuf6jfj/image/upload/v1780207568/tvpsmuojtsietokgl8dd.png',
+        img: 'https://res.cloudinary.com/dvmuf6jfj/image/upload/v1780558517/Bea%20Bunny/zxtngbnvdxwdh307fqdy.png',
         tag: 'Creative',
         features: ['Language Skills', 'Art & Creativity', 'Storytelling'],
         number: '02',
@@ -35,7 +35,7 @@ const programs = [
         color: '#2563eb',
         lightBg: '#eff6ff',
         borderColor: '#93c5fd',
-        img: 'https://res.cloudinary.com/dvmuf6jfj/image/upload/v1780207568/y68tpemnwizfojgmjezy.png',
+        img: 'https://res.cloudinary.com/dvmuf6jfj/image/upload/v1780558518/Bea%20Bunny/sttcfqmdx1sxdzo50qmb.png',
         tag: 'Smart Learning',
         features: ['Phonics', 'Basic Maths', 'Digital Learning'],
         number: '03',
@@ -48,7 +48,7 @@ const programs = [
         color: '#059669',
         lightBg: '#ecfdf5',
         borderColor: '#6ee7b7',
-        img: 'https://res.cloudinary.com/dvmuf6jfj/image/upload/v1780207568/wdkqyt27w6eh3ldzz2lo.png',
+        img: 'https://res.cloudinary.com/dvmuf6jfj/image/upload/v1780558517/Bea%20Bunny/ydhrw45dkqemg2qoznut.png',
         tag: 'School Ready',
         features: ['Reading & Writing', 'EVS & Science', 'Confidence Building'],
         number: '04',
@@ -61,7 +61,7 @@ const programs = [
         color: '#7c3aed',
         lightBg: '#f5f3ff',
         borderColor: '#c4b5fd',
-        img: null,
+        img: 'https://res.cloudinary.com/dvmuf6jfj/image/upload/v1780558517/Bea%20Bunny/k2qmsgsshnbxneffuq5s.png',
         tag: 'Flexible',
         features: ['Full-Day Care', 'Supervised Meals', 'Learning Activities'],
         number: '05',
@@ -152,161 +152,101 @@ export const Programs = () => {
                         </a>
                     </div>
 
-                    {/* ── Cards grid — first 4 in a 2×2 ── */}
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-7 mb-7">
-                        {programs.slice(0, 4).map((p, i) => (
-                            <div key={i} className="reveal group relative bg-white rounded-3xl border overflow-hidden transition-all duration-300 hover:shadow-2xl hover:-translate-y-1"
-                                style={{ borderColor: '#f1f5f9', animationDelay: `${i * 0.1}s` }}>
+                    {/* ── Cards flex container — centers last row ── */}
+                    <div className="flex flex-wrap justify-center gap-8">
+                        {programs.map((p, i) => (
+                            <div key={i} className="reveal group relative bg-white rounded-[2rem] border overflow-hidden transition-all duration-300 hover:shadow-[0_24px_50px_rgba(0,37,70,0.08)] hover:-translate-y-1.5 flex flex-col h-full w-full sm:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.5rem)] max-w-[370px]"
+                                style={{ borderColor: '#f1f5f9', animationDelay: `${i * 0.1}s`, transform: 'translateZ(0)' }}>
 
-                                {/* Coloured top strip */}
-                                <div className="h-1.5 w-full" style={{ background: `linear-gradient(90deg, ${p.color}, ${p.color}88)` }} />
+                                {/* Image header */}
+                                <div className="relative aspect-[4/3] w-full overflow-hidden rounded-t-[2rem]" style={{ background: p.lightBg, transform: 'translateZ(0)' }}>
+                                    {p.img ? (
+                                        <img src={p.img} alt={p.title}
+                                            className="w-full h-[calc(100%+2px)] -mt-[1px] object-cover transition-transform duration-500 group-hover:scale-105 will-change-transform"
+                                            style={{ transform: 'translateZ(0)' }} />
+                                    ) : (
+                                        <div className="absolute inset-0 flex items-center justify-center">
+                                            <DayCareBunny color={p.color} />
+                                        </div>
+                                    )}
 
-                                <div className="flex flex-col sm:flex-row gap-0">
-                                    {/* Image panel */}
-                                    <div className="sm:w-44 md:w-52 flex-shrink-0 relative overflow-hidden"
-                                        style={{ minHeight: '180px', background: p.lightBg }}>
-                                        {p.img ? (
-                                            <img src={p.img} alt={p.title}
-                                                className="w-full h-full object-cover absolute inset-0 group-hover:scale-105 transition-transform duration-500" />
-                                        ) : (
-                                            <div className="absolute inset-0 flex items-center justify-center">
-                                                <DayCareBunny color={p.color} />
+                                    {/* Number Badge */}
+                                    <span className="absolute top-4 left-4 font-black text-xs px-2.5 py-1 rounded-lg backdrop-blur-md bg-white/70 shadow-sm border border-white/20"
+                                        style={{ color: p.color }}>{p.number}</span>
+
+                                    {/* Tag Badge */}
+                                    <span className="absolute top-4 right-4 text-[10px] font-black px-2.5 py-1 rounded-full text-white shadow-sm"
+                                        style={{ background: p.color }}>{p.tag}</span>
+                                </div>
+
+                                {/* Content Body */}
+                                <div className="flex-1 p-6 flex flex-col justify-between gap-5">
+                                    <div>
+                                        {/* Title and Icon row */}
+                                        <div className="flex items-center gap-3 mb-2.5">
+                                            <div className="w-10 h-10 rounded-xl flex items-center justify-center shadow-inner"
+                                                style={{ background: p.lightBg }}>
+                                                <span className="material-symbols-outlined text-[20px]"
+                                                    style={{ color: p.color, fontVariationSettings: "'FILL' 1" }}>{p.msIcon}</span>
                                             </div>
-                                        )}
-                                        {/* Overlay gradient - mobile */}
-                                        <div className="absolute inset-0 sm:hidden"
-                                            style={{ background: `linear-gradient(to top, ${p.lightBg}ee, transparent 50%)` }} />
-                                        {/* Overlay gradient - desktop (smooth transition into white card) */}
-                                        <div className="hidden sm:block absolute top-0 bottom-0 right-0 w-24 pointer-events-none"
-                                            style={{ background: 'linear-gradient(to right, transparent, #ffffff)' }} />
-                                    </div>
-
-                                    {/* Text panel */}
-                                    <div className="flex-1 p-6 flex flex-col justify-between gap-4">
-                                        <div>
-                                            {/* Header row */}
-                                            <div className="flex items-start justify-between mb-3">
-                                                <div className="flex items-center gap-2.5">
-                                                    {/* Number */}
-                                                    <span className="font-black text-[13px] tabular-nums"
-                                                        style={{ color: `${p.color}60` }}>{p.number}</span>
-                                                    {/* Icon */}
-                                                    <div className="w-10 h-10 rounded-xl flex items-center justify-center"
-                                                        style={{ background: p.lightBg }}>
-                                                        <span className="material-symbols-outlined text-[20px]"
-                                                            style={{ color: p.color, fontVariationSettings: "'FILL' 1" }}>{p.msIcon}</span>
-                                                    </div>
-                                                </div>
-                                                {/* Tag + age */}
-                                                <div className="flex flex-col items-end gap-1">
-                                                    <span className="text-[10px] font-black px-2.5 py-0.5 rounded-full text-white"
-                                                        style={{ background: p.color }}>{p.tag}</span>
-                                                    <span className="text-[10px] font-bold text-gray-400">{p.age}</span>
-                                                </div>
+                                            <div>
+                                                <h3 className="font-black text-[22px] text-[#0f1a2e] leading-none" style={{ fontFamily: "'Baloo 2', cursive" }}>
+                                                    {p.title}
+                                                </h3>
+                                                <span className="text-[10px] font-bold text-gray-400 mt-1 block">{p.age}</span>
                                             </div>
-
-                                            <h3 className="font-black text-[20px] text-[#0f1a2e] mb-1.5" style={{ fontFamily: "'Baloo 2', cursive" }}>
-                                                {p.title}
-                                            </h3>
-                                            <p className="text-gray-400 text-[13px] leading-relaxed">{p.desc}</p>
                                         </div>
 
-                                        {/* Features row */}
-                                        <div className="flex flex-wrap gap-2">
-                                            {p.features.map((f, j) => (
-                                                <span key={j} className="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-lg"
+                                        <p className="text-gray-400 text-sm leading-relaxed">{p.desc}</p>
+                                    </div>
+
+                                    {/* Features list */}
+                                    <div className="space-y-2.5 pt-1">
+                                        {p.features.map((f, j) => (
+                                            <div key={j} className="flex items-center gap-2.5 text-[13px] font-semibold text-[#334155]">
+                                                <span className="w-5 h-5 rounded-full flex items-center justify-center shrink-0"
                                                     style={{ background: p.lightBg, color: p.color }}>
-                                                    <span className="material-symbols-outlined text-[11px]" style={{ fontVariationSettings: "'FILL' 1" }}>check</span>
-                                                    {f}
+                                                    <span className="material-symbols-outlined text-[12px] font-bold" style={{ fontVariationSettings: "'wght' 700" }}>check</span>
                                                 </span>
-                                            ))}
-                                        </div>
-
-                                        {/* CTA link */}
-                                        <a href="/#contact" className="inline-flex items-center gap-1.5 text-[12px] font-black transition-all group-hover:gap-3"
-                                            style={{ color: p.color }}>
-                                            <span className="material-symbols-outlined text-[14px]">info</span>
-                                            Learn More
-                                            <span className="material-symbols-outlined text-[14px]">arrow_forward</span>
-                                        </a>
+                                                <span>{f}</span>
+                                            </div>
+                                        ))}
                                     </div>
+
+                                    {/* CTA Button */}
+                                    <a href="/#contact" className="mt-3 w-full py-3 px-4 rounded-xl font-bold text-xs flex items-center justify-center gap-2 transition-all duration-300 shadow-sm hover:shadow-md hover:-translate-y-0.5 border"
+                                        style={{ 
+                                            background: p.lightBg, 
+                                            color: p.color,
+                                            borderColor: `${p.color}15`
+                                        }}
+                                        onMouseEnter={(e) => {
+                                            e.currentTarget.style.background = p.color;
+                                            e.currentTarget.style.color = '#fff';
+                                            e.currentTarget.style.borderColor = p.color;
+                                        }}
+                                        onMouseLeave={(e) => {
+                                            e.currentTarget.style.background = p.lightBg;
+                                            e.currentTarget.style.color = p.color;
+                                            e.currentTarget.style.borderColor = `${p.color}15`;
+                                        }}>
+                                        <span>Learn More & Enquire</span>
+                                        <span className="material-symbols-outlined text-[14px]">arrow_forward</span>
+                                    </a>
                                 </div>
                             </div>
                         ))}
                     </div>
-
-                    {/* ── Day Care — wide full-width card ── */}
-                    {(() => {
-                        const p = programs[4];
-                        return (
-                            <div className="reveal group relative bg-white rounded-3xl border overflow-hidden transition-all duration-300 hover:shadow-2xl hover:-translate-y-1"
-                                style={{ borderColor: '#f1f5f9' }}>
-                                <div className="h-1.5 w-full" style={{ background: `linear-gradient(90deg, ${p.color}, ${p.color}88)` }} />
-
-                                <div className="flex flex-col md:flex-row items-stretch">
-                                    {/* Left info */}
-                                    <div className="flex-1 p-8 md:p-10 flex flex-col justify-between gap-6">
-                                        <div>
-                                            <div className="flex items-center justify-between mb-4">
-                                                <div className="flex items-center gap-3">
-                                                    <span className="font-black text-[13px] tabular-nums" style={{ color: `${p.color}60` }}>{p.number}</span>
-                                                    <div className="w-11 h-11 rounded-xl flex items-center justify-center" style={{ background: p.lightBg }}>
-                                                        <span className="material-symbols-outlined text-[22px]"
-                                                            style={{ color: p.color, fontVariationSettings: "'FILL' 1" }}>{p.msIcon}</span>
-                                                    </div>
-                                                    <div>
-                                                        <h3 className="font-black text-[22px] text-[#0f1a2e]" style={{ fontFamily: "'Baloo 2', cursive" }}>{p.title}</h3>
-                                                        <span className="text-[11px] font-bold text-gray-400">{p.age}</span>
-                                                    </div>
-                                                </div>
-                                                <span className="text-[10px] font-black px-3 py-1 rounded-full text-white"
-                                                    style={{ background: p.color }}>{p.tag}</span>
-                                            </div>
-                                            <p className="text-gray-400 text-[14px] leading-relaxed max-w-lg">{p.desc}</p>
-                                        </div>
-
-                                        <div className="flex flex-wrap gap-2">
-                                            {p.features.map((f, j) => (
-                                                <span key={j} className="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-lg"
-                                                    style={{ background: p.lightBg, color: p.color }}>
-                                                    <span className="material-symbols-outlined text-[11px]" style={{ fontVariationSettings: "'FILL' 1" }}>check</span>
-                                                    {f}
-                                                </span>
-                                            ))}
-                                        </div>
-
-                                        <a href="/#contact"
-                                            className="inline-flex items-center gap-2 w-fit px-5 py-3 rounded-xl font-bold text-sm text-white transition-all hover:-translate-y-0.5 hover:shadow-lg"
-                                            style={{ background: p.color }}>
-                                            Enquire about Day Care
-                                            <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
-                                        </a>
-                                    </div>
-
-                                    {/* Right — illustration */}
-                                    <div className="md:w-64 flex-shrink-0 flex items-center justify-center p-10"
-                                        style={{ background: p.lightBg }}>
-                                        <div className="flex flex-col items-center gap-3">
-                                            <DayCareBunny color={p.color} />
-                                            <p className="text-[11px] font-bold text-center" style={{ color: p.color }}>
-                                                Safe Care All Day
-                                            </p>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        );
-                    })()}
                 </div>
             </section>
 
             {/* ═══════════════ LEARNING JOURNEY ═══════════════ */}
-            <section className="py-24 px-6 md:px-10 relative overflow-hidden"
+            <section className="min-h-screen flex flex-col justify-center py-20 px-6 md:px-10 relative overflow-hidden"
                 style={{ background: 'linear-gradient(160deg, #f8faff 0%, #fdf8ff 100%)' }}>
                 <div className="absolute inset-0 pointer-events-none"
                     style={{ backgroundImage: 'radial-gradient(circle,#002546 1px,transparent 1px)', backgroundSize: '36px 36px', opacity: 0.02 }} />
 
-                <div className="max-w-6xl mx-auto relative z-10">
+                <div className="max-w-6xl mx-auto relative z-10 w-full">
                     <div className="text-center mb-16">
                         <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-widest bg-purple-50 text-purple-600 border border-purple-100 mb-5">
                             <span className="material-symbols-outlined text-[14px]" style={{ fontVariationSettings: "'FILL' 1" }}>timeline</span>
@@ -320,7 +260,7 @@ export const Programs = () => {
                     </div>
 
                     {/* Desktop path */}
-                    <div className="path-container hidden md:block" ref={pathRef} style={{ height: '420px' }}>
+                    <div className="path-container hidden md:block relative" ref={pathRef} style={{ height: '420px' }}>
                         <svg className="absolute top-1/2 left-0 w-full -translate-y-1/2 overflow-visible" style={{ height: '220px' }} viewBox="0 0 1000 200">
                             <defs>
                                 <linearGradient id="jGrad" x1="0%" y1="0%" x2="100%" y2="0%">
@@ -352,20 +292,36 @@ export const Programs = () => {
                         {journeySteps.map((m, i) => {
                             const positions = [
                                 { x: '10%', y: 'calc(50% + 80px)' },
-                                { x: '30%', y: 'calc(50% - 100px)' },
+                                { x: '30%', y: 'calc(50% - 150px)' }, // Adjusted up slightly for more elegance/space
                                 { x: '50%', y: 'calc(50% + 80px)' },
-                                { x: '70%', y: 'calc(50% - 100px)' },
+                                { x: '70%', y: 'calc(50% - 150px)' }, // Adjusted up slightly
                                 { x: '88%', y: 'calc(50% + 30px)' },
                             ];
+                            const isTop = i % 2 === 1;
                             return (
                                 <div key={i} className="absolute flex flex-col items-center text-center reveal"
-                                    style={{ left: positions[i].x, top: positions[i].y, animationDelay: `${i * 0.1}s` }}>
-                                    <div className="w-14 h-14 rounded-2xl flex items-center justify-center text-white shadow-lg mb-3 border-[3px] border-white"
+                                    style={{ left: positions[i].x, top: positions[i].y, animationDelay: `${i * 0.1}s`, transform: 'translate(-50%, -50%)' }}>
+                                    
+                                    {/* Top nodes show text above icon */}
+                                    {isTop && (
+                                        <div className="mb-4 flex flex-col items-center">
+                                            <span className="font-black text-sm text-[#0f1a2e]" style={{ fontFamily: "'Baloo 2', cursive" }}>{m.label}</span>
+                                            <span className="text-[10px] text-gray-400 font-medium mt-0.5 max-w-[120px]">{m.desc}</span>
+                                        </div>
+                                    )}
+
+                                    <div className="w-14 h-14 rounded-2xl flex items-center justify-center text-white shadow-lg border-[3px] border-white"
                                         style={{ background: m.color, boxShadow: `0 8px 24px ${m.color}35` }}>
                                         <span className="material-symbols-outlined text-[22px]" style={{ fontVariationSettings: "'FILL' 1" }}>{m.icon}</span>
                                     </div>
-                                    <span className="font-black text-sm text-[#0f1a2e]" style={{ fontFamily: "'Baloo 2', cursive" }}>{m.label}</span>
-                                    <span className="text-[10px] text-gray-400 font-medium mt-0.5">{m.desc}</span>
+
+                                    {/* Bottom nodes show text below icon */}
+                                    {!isTop && (
+                                        <div className="mt-4 flex flex-col items-center">
+                                            <span className="font-black text-sm text-[#0f1a2e]" style={{ fontFamily: "'Baloo 2', cursive" }}>{m.label}</span>
+                                            <span className="text-[10px] text-gray-400 font-medium mt-0.5 max-w-[120px]">{m.desc}</span>
+                                        </div>
+                                    )}
                                 </div>
                             );
                         })}

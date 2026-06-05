@@ -1,8 +1,8 @@
 import { useState, useEffect } from 'react';
-import { useLocation } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 
 export const Navbar = () => {
-    const { hash, pathname } = useLocation();
+    const { pathname } = useLocation();
     const [scrolled, setScrolled] = useState(false);
     const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -12,37 +12,18 @@ export const Navbar = () => {
         return () => window.removeEventListener('scroll', onScroll);
     }, []);
 
-    const isActive = (path: string, targetHash: string) =>
-        (pathname === '/' && hash === targetHash) || pathname === path;
+    const isActive = (path: string) => pathname === path;
 
     const navLinks = [
-        { label: 'Programs', href: '/#programs', hash: '#programs', path: '/programs' },
-        { label: 'Curriculum', href: '/#curriculum', hash: '#curriculum', path: '/curriculum' },
-        { label: 'About', href: '/#about', hash: '#about', path: '/about' },
-        { label: 'Campus', href: '/#campus', hash: '#campus', path: '/campus' },
-        { label: 'Contact', href: '/#contact', hash: '#contact', path: '/contact' },
+        { label: 'Programs', path: '/programs' },
+        { label: 'Curriculum', path: '/curriculum' },
+        { label: 'About', path: '/about' },
+        { label: 'Campus', path: '/campus' },
+        { label: 'Contact', path: '/contact' },
     ];
 
     return (
         <>
-            {/* Announcement Banner */}
-            {/* <div className="w-full py-2.5 px-4 text-center text-xs font-bold flex flex-col md:flex-row items-center justify-center gap-2 relative overflow-hidden"
-                style={{ background: 'linear-gradient(90deg, #002546, #0d47a1, #002546)' }}>
-               
-                <div className="absolute inset-0 animate-shimmer opacity-30" />
-                <div className="flex items-center gap-1.5 bg-yellow-400 text-blue-900 px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider relative z-10">
-                    <img src={tnedIcon} className="w-3.5 h-3.5 object-contain" alt="TNED Logo" />
-                    TNED Approved
-                </div>
-                <span className="text-blue-100 relative z-10 text-[11px] md:text-xs">
-                    🎉 Admissions Open 2025-26 — Government of Tamil Nadu Recognized | Smart Kindergarten Curriculum
-                </span>
-                <div className="flex items-center gap-1 bg-orange-400 text-white px-2.5 py-1 rounded-full text-[10px] font-black relative z-10">
-                    <span className="material-symbols-outlined text-[12px]">phone_in_talk</span>
-                    94433 78854
-                </div>
-            </div> */}
-
             {/* Main Navbar */}
             <header className={`sticky top-0 z-50 w-full transition-all duration-500 ${
                 scrolled
@@ -55,7 +36,7 @@ export const Navbar = () => {
                         : 'max-w-7xl bg-transparent border-transparent shadow-none rounded-2xl py-3 px-4 md:px-6'
                 }`}>
                     {/* Logo */}
-                    <a href="/#" className="flex items-center gap-3 group">
+                    <Link to="/" className="flex items-center gap-3 group">
                         <img src="https://res.cloudinary.com/dvmuf6jfj/image/upload/v1780554525/Bea%20Bunny/w8kmzk1xhshkpmcrei4k.png" className="w-20 h-20 object-contain transition-all duration-300 group-hover:scale-110" alt="Beau Bunnys Logo" />
                         <div className="flex flex-col">
                             <span className="font-black text-lg leading-none text-[#002546]"
@@ -66,22 +47,22 @@ export const Navbar = () => {
                                 Playschool • Salem
                             </span>
                         </div>
-                    </a>
+                    </Link>
 
                     {/* Desktop Nav */}
                     <nav className="hidden lg:flex items-center gap-1.5">
                         {navLinks.map((link) => (
-                            <a
-                                key={link.href}
-                                href={link.href}
+                            <Link
+                                key={link.path}
+                                to={link.path}
                                 className={`nav-pill text-xs font-bold tracking-wide transition-all ${
-                                    isActive(link.path, link.hash)
+                                    isActive(link.path)
                                         ? 'bg-[#002546] text-white shadow-sm'
                                         : 'text-gray-600 hover:text-[#002546] hover:bg-gray-100/50'
                                 }`}
                             >
                                 {link.label}
-                            </a>
+                            </Link>
                         ))}
                     </nav>
 
@@ -95,12 +76,12 @@ export const Navbar = () => {
                             </svg>
                             WhatsApp
                         </a>
-                        <a href="/#contact"
+                        <Link to="/contact"
                             className="flex items-center justify-center gap-2 h-[40px] w-[130px] rounded-xl font-bold text-xs text-white transition-all hover:-translate-y-0.5 shadow-[0_4px_12px_rgba(255,159,28,0.25)] hover:shadow-[0_6px_20px_rgba(255,159,28,0.35)]"
                             style={{ background: 'linear-gradient(135deg, #FF9F1C, #FF7043)' }}>
                             <span className="material-symbols-outlined text-[15px] flex-shrink-0">calendar_month</span>
                             Book a Visit
-                        </a>
+                        </Link>
                     </div>
 
                     {/* Mobile menu toggle */}
@@ -116,29 +97,29 @@ export const Navbar = () => {
                 {mobileOpen && (
                     <div className="lg:hidden absolute top-full left-0 right-0 bg-white/98 backdrop-blur-xl shadow-2xl border-t border-gray-100 p-5 flex flex-col gap-3 z-50">
                         {navLinks.map((link) => (
-                            <a
-                                key={link.href}
-                                href={link.href}
+                            <Link
+                                key={link.path}
+                                to={link.path}
                                 onClick={() => setMobileOpen(false)}
                                 className={`py-3 px-4 rounded-xl font-bold text-sm transition-all ${
-                                    isActive(link.path, link.hash)
+                                    isActive(link.path)
                                         ? 'bg-orange-50 text-orange-600'
                                         : 'text-gray-700 hover:bg-gray-50'
                                 }`}
                             >
                                 {link.label}
-                            </a>
+                            </Link>
                         ))}
                         <div className="flex gap-3 mt-2">
                             <a href="https://wa.me/919443378854" className="flex-1 text-center py-3 rounded-xl font-bold text-sm text-white"
                                 style={{ background: 'linear-gradient(135deg, #25D366, #128C7E)' }}>
                                 WhatsApp
                             </a>
-                            <a href="/#contact" onClick={() => setMobileOpen(false)}
+                            <Link to="/contact" onClick={() => setMobileOpen(false)}
                                 className="flex-1 text-center py-3 rounded-xl font-bold text-sm text-white"
                                 style={{ background: 'linear-gradient(135deg, #FF9F1C, #FF7043)' }}>
                                 Book a Visit
-                            </a>
+                            </Link>
                         </div>
                     </div>
                 )}

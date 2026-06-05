@@ -1,13 +1,13 @@
 export const Curriculum = () => {
     const subjects = [
-        { title: 'EVS', icon: '🌿', desc: 'Curious exploration of nature and environment through activities and stories', color: '#10b981', bg: 'linear-gradient(135deg, #ecfdf5, #d1fae5)' },
-        { title: 'English', icon: '📝', desc: 'Love for language through music, animation, visual tasks and theme exercises', color: '#3b82f6', bg: 'linear-gradient(135deg, #eff6ff, #dbeafe)' },
-        { title: 'Maths', icon: '🔢', desc: 'Number concepts taught through fun play-based activities and animations', color: '#f59e0b', bg: 'linear-gradient(135deg, #fffbeb, #fef3c7)' },
+        { title: 'Art & Craft', icon: '🎨', desc: 'Fine motor skill building — drawing, coloring, clay, and paper craft activities', color: '#ef4444', bg: 'linear-gradient(135deg, #fef2f2, #fee2e2)' },
         { title: 'Phonics', icon: '🎵', desc: 'Children learn letter sounds and begin their journey to reading fluency', color: '#9333ea', bg: 'linear-gradient(135deg, #f5f3ff, #ede9fe)' },
         { title: 'Rhymes', icon: '🎶', desc: 'Animated nursery rhymes prepare the child\'s ear, voice, and brain for language', color: '#ec4899', bg: 'linear-gradient(135deg, #fdf2f8, #fce7f3)' },
         { title: 'Stories', icon: '📚', desc: 'Beautifully illustrated stories impart values and mould young minds lovingly', color: '#0ea5e9', bg: 'linear-gradient(135deg, #f0f9ff, #e0f2fe)' },
-        { title: 'Art & Craft', icon: '🎨', desc: 'Fine motor skill building — drawing, coloring, clay, and paper craft activities', color: '#ef4444', bg: 'linear-gradient(135deg, #fef2f2, #fee2e2)' },
         { title: 'Values', icon: '💛', desc: 'Stories with morals build a strong foundation for becoming a better human being', color: '#f59e0b', bg: 'linear-gradient(135deg, #fffbeb, #fef9c3)' },
+        { title: 'EVS', icon: '🌿', desc: 'Curious exploration of nature and environment through activities and stories', color: '#10b981', bg: 'linear-gradient(135deg, #ecfdf5, #d1fae5)' },
+        { title: 'English', icon: '📝', desc: 'Love for language through music, animation, visual tasks and theme exercises', color: '#3b82f6', bg: 'linear-gradient(135deg, #eff6ff, #dbeafe)' },
+        { title: 'Maths', icon: '🔢', desc: 'Number concepts taught through fun play-based activities and animations', color: '#f59e0b', bg: 'linear-gradient(135deg, #fffbeb, #fef3c7)' },
     ];
 
     return (
