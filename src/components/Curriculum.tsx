@@ -62,10 +62,10 @@ export const Curriculum = () => {
                     ))}
                 </div>
 
-                {/* Bottom bunny row decoration */}
+                {/* Bottom bunny row decoration — animations only on md+ to spare mobile CPU */}
                 <div className="flex justify-center items-end gap-3 mt-16 opacity-60">
                     {['#FF5C5C', '#FF9F1C', '#FFDD57', '#10b981', '#3b82f6', '#9333ea', '#ec4899'].map((color, i) => (
-                        <svg key={i} viewBox="0 0 40 50" width="40" height="50" className="bunny-bounce" style={{ animationDelay: `${i * 0.2}s` }}>
+                        <svg key={i} viewBox="0 0 40 50" width="40" height="50" className="hidden md:block bunny-bounce" style={{ animationDelay: `${i * 0.2}s` }}>
                             <ellipse cx="14" cy="14" rx="5" ry="12" fill={color} />
                             <ellipse cx="26" cy="14" rx="5" ry="12" fill={color} />
                             <ellipse cx="20" cy="30" rx="16" ry="14" fill={color} />

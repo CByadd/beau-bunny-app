@@ -1008,4 +1008,43 @@ html.lenis body {
   to { transform: rotate(360deg); }
 }
 
+/* ─── Mobile: suppress heavy continuous animations to cut TBT ─── */
+@media (max-width: 767px) {
+  .hero-orb-1,
+  .hero-orb-2,
+  .hero-orb-3 {
+    animation: none !important;
+  }
+  .blob-bg {
+    animation: none !important;
+  }
+  .float-1,
+  .float-2,
+  .float-3,
+  .float-4,
+  .float-5 {
+    animation: none !important;
+  }
+  .sparkle {
+    animation: none !important;
+  }
+  .floating-cloud,
+  .floating-cloud-2 {
+    animation: none !important;
+  }
+  /* Hero scroll cue — not visible on mobile anyway */
+  .hero-scroll-cue {
+    display: none;
+  }
+}
 
+/* ─── Respect prefers-reduced-motion for accessibility ─── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
