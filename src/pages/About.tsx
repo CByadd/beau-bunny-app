@@ -55,86 +55,99 @@ export const About = () => {
                     </div>
 
                     {/* Founders */}
-                    <div className="flex flex-col gap-8">
+                    <div className="flex flex-col gap-20 md:gap-32 mt-8 mb-8">
                         {/* Mrs. Jeyanthi */}
-                        <div className="reveal bg-gradient-to-br from-orange-50 to-amber-50 rounded-3xl p-8 md:p-10 border border-orange-100 relative overflow-hidden">
-                            <div className="absolute top-0 right-0 w-40 h-40 rounded-bl-full opacity-20"
-                                style={{ background: 'linear-gradient(135deg, #FF9F1C, #f59e0b)' }} />
-                            <div className="absolute bottom-4 right-8 text-6xl opacity-10">📚</div>
-
-                            <div className="flex flex-col md:flex-row gap-8 items-start relative z-10">
-                                {/* Avatar */}
-                                <div className="flex flex-col items-center gap-3">
-                                    <div className="w-28 h-28 rounded-3xl flex items-center justify-center font-black text-4xl shadow-xl border-4 border-white"
-                                        style={{ background: 'linear-gradient(135deg, #FF9F1C, #f59e0b)', color: 'white' }}>
-                                        JM
-                                    </div>
-                                    <div className="hidden md:block">
-                                        <BunnyReading color="#FF9F1C" />
-                                    </div>
+                        <div className="flex flex-col md:flex-row gap-10 md:gap-16 items-center group">
+                            {/* Photo Column */}
+                            <div className="w-full md:w-5/12 relative">
+                                <div className="aspect-[4/5] rounded-3xl overflow-hidden shadow-2xl relative z-10 group-hover:-translate-y-2 transition-transform duration-700">
+                                    <img src="https://images.unsplash.com/photo-1612349317150-e410f624c427?ixlib=rb-1.2.1&auto=format&fit=crop&w=400&q=80" alt="Mrs. Jeyanthi" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
                                 </div>
+                                {/* Elegant background accent */}
+                                <div className="absolute -inset-4 bg-orange-50 rounded-3xl -z-10 transform translate-x-3 translate-y-3 group-hover:translate-x-5 group-hover:translate-y-5 transition-transform duration-700 border border-orange-100"></div>
+                            </div>
 
-                                <div className="flex-1">
-                                    <h3 className="font-black text-2xl text-[#002546] mb-1" style={{ fontFamily: "'Baloo 2', cursive" }}>
-                                        Mrs. Jeyanthi
-                                    </h3>
-                                    <p className="text-sm font-bold text-orange-500 uppercase tracking-wider mb-1">
-                                        Founder & Principal
+                            {/* Content Column */}
+                            <div className="w-full md:w-7/12 flex flex-col justify-center">
+                                <div className="flex items-center gap-4 mb-5">
+                                    <div className="h-px w-12 bg-orange-300"></div>
+                                    <span className="text-orange-600 text-[13px] font-bold uppercase tracking-[0.2em]">Founder & Principal</span>
+                                </div>
+                                
+                                <h3 className="font-bold text-4xl md:text-5xl text-[#002546] mb-5 tracking-tight" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>
+                                    Mrs. Jeyanthi
+                                </h3>
+                                
+                                <div className="flex flex-wrap gap-x-4 gap-y-2 mb-8 text-[13px] font-semibold text-gray-500 uppercase tracking-wide">
+                                    <span>MA</span>
+                                    <span className="w-1 h-1 rounded-full bg-gray-300 self-center"></span>
+                                    <span>M.Ed.</span>
+                                    <span className="w-1 h-1 rounded-full bg-gray-300 self-center"></span>
+                                    <span>M.Phil.</span>
+                                    <span className="w-1 h-1 rounded-full bg-gray-300 self-center"></span>
+                                    <span className="text-orange-600 flex items-center gap-1.5"><span className="material-symbols-outlined text-[16px]">military_tech</span> Best Teacher Award, PAMA USA</span>
+                                </div>
+                                
+                                <p className="text-gray-600 text-[17px] leading-relaxed mb-10 font-light">
+                                    Mrs. Jeyanthi is Salem's pioneering educator with over <strong className="font-semibold text-gray-900">30 years of experience</strong> through Sai Kids Tuition Centre, Ammapet. She was the very first person in Salem to introduce a dedicated handwriting coaching centre. Over three decades, she has directly shaped the lives of more than <strong className="font-semibold text-[#002546]">20,000 children</strong>.
+                                </p>
+                                
+                                <div className="relative pl-10 border-l-2 border-orange-100">
+                                    <span className="absolute left-3 -top-4 text-5xl text-orange-200 font-serif leading-none">"</span>
+                                    <p className="text-[19px] text-gray-800 font-serif italic leading-relaxed pt-2">
+                                        Education is not just about academics — it is about helping a child discover who they are.
+                                        At Beau Bunnys, every morning begins with a prayer, a warm smile, and the belief that the child
+                                        in front of us holds infinite potential.
                                     </p>
-                                    <p className="text-xs text-gray-400 font-medium mb-5">MA, M.Ed., M.Phil. | Best Teacher Award – PAMA, USA</p>
-                                    <p className="text-gray-600 leading-relaxed mb-6">
-                                        Mrs. Jeyanthi is Salem's pioneering educator with over 30 years of experience through Sai Kids Tuition Centre,
-                                        Ammapet. She was the very first person in Salem to introduce a dedicated handwriting coaching centre.
-                                        Over three decades, she has directly shaped the lives of more than 20,000 children.
-                                    </p>
-                                    <div className="bg-white/70 p-5 rounded-2xl border-l-4 border-orange-400 shadow-sm">
-                                        <p className="italic text-gray-700 font-medium text-sm leading-relaxed">
-                                            "Education is not just about academics — it is about helping a child discover who they are.
-                                            At Beau Bunnys, every morning begins with a prayer, a warm smile, and the belief that the child
-                                            in front of us holds infinite potential."
-                                        </p>
-                                    </div>
                                 </div>
                             </div>
                         </div>
 
                         {/* Dr. Sibikar */}
-                        <div className="reveal bg-gradient-to-br from-blue-50 to-indigo-50 rounded-3xl p-8 md:p-10 border border-blue-100 relative overflow-hidden" style={{ animationDelay: '0.15s' }}>
-                            <div className="absolute top-0 right-0 w-40 h-40 rounded-bl-full opacity-20"
-                                style={{ background: 'linear-gradient(135deg, #3b82f6, #6366f1)' }} />
-                            <div className="absolute bottom-4 right-8 text-6xl opacity-10">🦷</div>
-
-                            <div className="flex flex-col md:flex-row gap-8 items-start relative z-10">
-                                <div className="flex flex-col items-center gap-3">
-                                    <div className="w-28 h-28 rounded-3xl flex items-center justify-center font-black text-4xl shadow-xl border-4 border-white"
-                                        style={{ background: 'linear-gradient(135deg, #3b82f6, #6366f1)', color: 'white' }}>
-                                        DS
-                                    </div>
-                                    <div className="hidden md:block">
-                                        <BunnyReading color="#3b82f6" />
-                                    </div>
+                        <div className="flex flex-col md:flex-row-reverse gap-10 md:gap-16 items-center group">
+                            {/* Photo Column */}
+                            <div className="w-full md:w-5/12 relative">
+                                <div className="aspect-[4/5] rounded-3xl overflow-hidden shadow-2xl relative z-10 group-hover:-translate-y-2 transition-transform duration-700">
+                                    <img src="https://res.cloudinary.com/dvmuf6jfj/image/upload/v1782502436/aew0ydzubbxfml4o1ot1.jpg" alt="Dr. Sibikar" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
                                 </div>
+                                {/* Elegant background accent */}
+                                <div className="absolute -inset-4 bg-blue-50 rounded-3xl -z-10 transform -translate-x-3 translate-y-3 group-hover:-translate-x-5 group-hover:translate-y-5 transition-transform duration-700 border border-blue-100"></div>
+                            </div>
 
-                                <div className="flex-1">
-                                    <h3 className="font-black text-2xl text-[#002546] mb-1" style={{ fontFamily: "'Baloo 2', cursive" }}>
-                                        Dr. Sibikar
-                                    </h3>
-                                    <p className="text-sm font-bold text-blue-500 uppercase tracking-wider mb-1">
-                                        Correspondent
+                            {/* Content Column */}
+                            <div className="w-full md:w-7/12 flex flex-col justify-center">
+                                <div className="flex items-center gap-4 mb-5 md:self-end">
+                                    <div className="h-px w-12 bg-blue-300 md:order-2"></div>
+                                    <span className="text-blue-600 text-[13px] font-bold uppercase tracking-[0.2em] md:order-1">Correspondent</span>
+                                </div>
+                                
+                                <h3 className="font-bold text-4xl md:text-5xl text-[#002546] mb-5 tracking-tight md:text-right" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>
+                                    Dr. Sibikar
+                                </h3>
+                                
+                                <div className="flex flex-wrap gap-x-4 gap-y-2 mb-8 text-[13px] font-semibold text-gray-500 uppercase tracking-wide md:justify-end">
+                                    <span className="text-blue-600 flex items-center gap-1.5"><span className="material-symbols-outlined text-[16px]">medical_services</span> Pediatric Dentist & Fellow (IBOI)</span>
+                                    <span className="w-1 h-1 rounded-full bg-gray-300 self-center"></span>
+                                    <span>BDS</span>
+                                    <span className="w-1 h-1 rounded-full bg-gray-300 self-center"></span>
+                                    <span>MDS</span>
+                                    <span className="w-1 h-1 rounded-full bg-gray-300 self-center"></span>
+                                    <span>PGDHCM</span>
+                                </div>
+                                
+                                <p className="text-gray-600 text-[17px] leading-relaxed mb-10 font-light md:text-right">
+                                    Dr. Sibikar is a Pediatric Dentist (MDS) and the Correspondent of Beau Bunnys Play School. He brings
+                                    a deep understanding of holistic child development — physical, cognitive, and emotional — ensuring
+                                    the highest standards of early childhood education, safety, and care.
+                                </p>
+                                
+                                <div className="relative pl-10 md:pl-0 md:pr-10 border-l-2 md:border-l-0 md:border-r-2 border-blue-100 md:text-right">
+                                    <span className="absolute left-3 md:left-auto md:right-3 -top-4 text-5xl text-blue-200 font-serif leading-none rotate-0 md:rotate-180">"</span>
+                                    <p className="text-[19px] text-gray-800 font-serif italic leading-relaxed pt-2">
+                                        As a pediatric dentist, I see firsthand how the foundation built in their earliest years shapes
+                                        everything that follows. Beau Bunnys was born from a simple belief: Salem's youngest children
+                                        deserve a school that combines the warmth of family with world-class curriculum.
                                     </p>
-                                    <p className="text-xs text-gray-400 font-medium mb-5">BDS, MDS, PGDHCM, Fellow (IBOI) | Pediatric Dentist</p>
-                                    <p className="text-gray-600 leading-relaxed mb-6">
-                                        Dr. Sibikar is a Pediatric Dentist (MDS) and the Correspondent of Beau Bunnys Play School. He brings
-                                        a deep understanding of holistic child development — physical, cognitive, and emotional — ensuring
-                                        the highest standards of early childhood education, safety, and care.
-                                    </p>
-                                    <div className="bg-white/70 p-5 rounded-2xl border-l-4 border-blue-400 shadow-sm">
-                                        <p className="italic text-gray-700 font-medium text-sm leading-relaxed">
-                                            "As a pediatric dentist, I see firsthand how the foundation built in their earliest years shapes
-                                            everything that follows. Beau Bunnys was born from a simple belief: Salem's youngest children
-                                            deserve a school that combines the warmth of family with world-class curriculum."
-                                        </p>
-                                    </div>
                                 </div>
                             </div>
                         </div>
