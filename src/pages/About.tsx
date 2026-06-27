@@ -6,29 +6,6 @@ const milestones = [
     { year: 'Now ✨', title: 'Beau Bunnys Play School is Born!', desc: 'A TNED approved, Smart Kindergarten powered play school in Indira Nagar — bringing world-class early education to Salem\'s youngest children.', icon: '🐰', color: '#FF5C5C', highlight: true },
 ];
 
-const BunnyReading = ({ color }: { color: string }) => (
-    <svg viewBox="0 0 60 70" width="60" height="70" xmlns="http://www.w3.org/2000/svg" className="bunny-reading flex-shrink-0">
-        <ellipse cx="18" cy="16" rx="6" ry="14" fill={color} opacity="0.8" />
-        <ellipse cx="18" cy="17" rx="3.5" ry="10" fill="#ffb3c6" />
-        <ellipse cx="36" cy="16" rx="6" ry="14" fill={color} opacity="0.8" />
-        <ellipse cx="36" cy="17" rx="3.5" ry="10" fill="#ffb3c6" />
-        <ellipse cx="27" cy="36" rx="19" ry="17" fill={color} />
-        <circle cx="21" cy="31" r="3" fill="#1a1c1f" />
-        <circle cx="33" cy="31" r="3" fill="#1a1c1f" />
-        <circle cx="22" cy="30" r="1.5" fill="white" />
-        <circle cx="34" cy="30" r="1.5" fill="white" />
-        <ellipse cx="27" cy="39" rx="2.5" ry="2" fill="#ff8fab" />
-        <path d="M 21 44 Q 27 50 33 44" fill="none" stroke="#ff8fab" strokeWidth="2" strokeLinecap="round" />
-        <ellipse cx="27" cy="57" rx="17" ry="13" fill={color} opacity="0.8" />
-        {/* Book */}
-        <rect x="10" y="52" width="34" height="22" rx="3" fill="#fff" stroke={color} strokeWidth="2" />
-        <line x1="27" y1="52" x2="27" y2="74" stroke={color} strokeWidth="1.5" />
-        <line x1="14" y1="58" x2="24" y2="58" stroke={color} strokeWidth="1" opacity="0.5" />
-        <line x1="14" y1="62" x2="24" y2="62" stroke={color} strokeWidth="1" opacity="0.5" />
-        <line x1="30" y1="58" x2="40" y2="58" stroke={color} strokeWidth="1" opacity="0.5" />
-    </svg>
-);
-
 export const About = () => {
     return (
         <div id="about" className="w-full">
