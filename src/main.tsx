@@ -6,7 +6,7 @@ import { UnderDevelopment } from 'react-under-dev'
 
 createRoot(document.getElementById('root')!).render(
 
-    <UnderDevelopment enabled={false}>
+    <UnderDevelopment enabled={true}>
       <>
     <App />
       </>
