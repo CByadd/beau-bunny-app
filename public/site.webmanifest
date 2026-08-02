@@ -1,0 +1,49 @@
+{
+  "name": "Beau Bunnys Play School",
+  "short_name": "Beau Bunnys",
+  "description": "TNED Approved Smart Kindergarten in Indira Nagar, Salem. Offering Playgroup, Pre-KG, LKG, UKG & Day Care.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#FF9F1C",
+  "lang": "en",
+  "scope": "/",
+  "orientation": "portrait-primary",
+  "categories": ["education", "kids"],
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "https://res.cloudinary.com/dvmuf6jfj/image/upload/v1780555525/Bea%20Bunny/iz4nseh7q4lvgt8km0b8.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "https://res.cloudinary.com/dvmuf6jfj/image/upload/v1780555525/Bea%20Bunny/iz4nseh7q4lvgt8km0b8.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Admissions",
+      "short_name": "Enroll",
+      "description": "Enroll your child at Beau Bunnys",
+      "url": "/admissions",
+      "icons": [{ "src": "/favicon.svg", "sizes": "any" }]
+    },
+    {
+      "name": "Programs",
+      "short_name": "Programs",
+      "description": "View all programs offered",
+      "url": "/programs",
+      "icons": [{ "src": "/favicon.svg", "sizes": "any" }]
+    }
+  ]
+}

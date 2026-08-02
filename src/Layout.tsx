@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
+import { StructuredData } from './components/StructuredData';
 
 export const Layout: React.FC = () => {
   const { pathname } = useLocation();
@@ -90,8 +91,16 @@ export const Layout: React.FC = () => {
 
   return (
     <>
+      <StructuredData />
+      {/* Skip to main content — screen reader & keyboard navigation */}
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[9999] focus:px-4 focus:py-2 focus:rounded-xl focus:bg-[#FF9F1C] focus:text-white focus:font-bold focus:shadow-lg"
+      >
+        Skip to main content
+      </a>
       <Navbar />
-      <main>
+      <main id="main-content">
         <Outlet />
       </main>
       <Footer />

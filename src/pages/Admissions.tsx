@@ -1,3 +1,5 @@
+import { useSEO } from '../hooks/useSEO';
+
 const testimonials = [
     { name: 'Priya K.', rel: 'Parent of Kavya, Pre-KG', quote: 'My daughter looks forward to school every single morning. The teachers are so warm — it truly feels like family.', avatar: 'PK', color: '#FF5C5C', bg: 'linear-gradient(135deg, #fff0f0, #ffe4e4)' },
     { name: 'Ramesh V.', rel: 'Parent of Karthi, LKG', quote: 'We get photos every day on WhatsApp. Seeing our son happy and learning gives us so much confidence as parents.', avatar: 'RV', color: '#3b82f6', bg: 'linear-gradient(135deg, #eff6ff, #dbeafe)' },
@@ -22,6 +24,10 @@ const BunnyHappy = ({ color }: { color: string }) => (
 );
 
 export const Admissions = () => {
+    useSEO(
+        'Admissions Open & Contact Us | Beau Bunnys Play School Salem',
+        'Admissions open for Playgroup, Pre-KG, LKG, UKG and Day Care at Beau Bunnys Play School in Indira Nagar, Salem. Call +91 94433 78854 or visit our campus today!'
+    );
     const currentYear = new Date().getFullYear();
     const nextYearShort = (currentYear + 1).toString().slice(-2);
     return (

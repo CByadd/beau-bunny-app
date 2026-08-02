@@ -1,4 +1,5 @@
 import tnedIcon from '../assets/tned-icon.webp';
+import { useSEO } from '../hooks/useSEO';
 
 const features = [
     {
@@ -71,6 +72,10 @@ const whyNumbers = [
 ];
 
 export const Campus = () => {
+    useSEO(
+        'Our Campus & Facilities | Beau Bunnys Play School Salem',
+        'Explore the safe, vibrant campus at Beau Bunnys Play School in Indira Nagar, Salem. Smart Kindergarten classrooms, CCTV security, organic play areas, and 1:4 teacher ratio.'
+    );
     return (
         <div id="campus" className="w-full">
             <section className="py-24 px-5 md:px-10 bg-white relative overflow-hidden">

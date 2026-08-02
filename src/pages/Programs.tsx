@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { SmoothImage } from '../components/SmoothImage';
+import { useSEO } from '../hooks/useSEO';
 
 const programs = [
     {
@@ -96,6 +97,10 @@ const journeySteps = [
 ];
 
 export const Programs = () => {
+    useSEO(
+        'Early Childhood Programs | Beau Bunnys Play School Salem',
+        'Explore Playgroup, Pre-KG, LKG, UKG and Day Care programs at Beau Bunnys Play School, Salem. TNED approved early childhood education for ages 1.5–5.5 years.'
+    );
     const mascotRef = useRef<HTMLDivElement>(null);
     const pathRef = useRef<HTMLDivElement>(null);
 

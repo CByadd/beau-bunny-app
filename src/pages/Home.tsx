@@ -1,6 +1,7 @@
 import { useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { SmoothImage } from '../components/SmoothImage';
+import { useSEO } from '../hooks/useSEO';
 import heroAnimals from '../assets/hero-animals.webp';
 import tnedIcon from '../assets/tned-icon.webp';
 import { Curriculum } from '../components/Curriculum';
@@ -19,6 +20,10 @@ const WhatsAppIcon = () => (
 );
 
 export const Home = () => {
+    useSEO(
+        'Beau Bunnys Play School Salem | TNED Approved | Smart Kindergarten',
+        'Beau Bunnys Play School — a TNED approved, Smart Kindergarten powered playschool in Indira Nagar, Salem. Offering Playgroup, Pre-KG, LKG, UKG and Day Care. 30 years of educational excellence.'
+    );
     const heroRef = useRef<HTMLDivElement>(null);
     const currentYear = new Date().getFullYear();
     const nextYearShort = (currentYear + 1).toString().slice(-2);

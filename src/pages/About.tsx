@@ -1,3 +1,5 @@
+import { useSEO } from '../hooks/useSEO';
+
 const milestones = [
     { year: '1990s', title: 'Sai Kids Tuition Centre Founded', desc: 'Mrs. Jeyanthi starts her educational journey in Ammapet — a tuition centre that quickly became a household name for Salem families.', icon: '🏫', color: '#f59e0b' },
     { year: 'Early 2000s', title: "Salem's First Handwriting Centre", desc: 'Pioneered a dedicated handwriting improvement programme — a first of its kind in Salem, setting a benchmark others followed.', icon: '✍️', color: '#3b82f6' },
@@ -7,6 +9,10 @@ const milestones = [
 ];
 
 export const About = () => {
+    useSEO(
+        'About Us & 30-Year Legacy | Beau Bunnys Play School Salem',
+        "Learn about Beau Bunnys Play School — backed by Mrs. Jeyanthi (Principal, 30+ yrs experience) and Dr. Sibikar (Correspondent). A legacy born from Sai Kids Academy, Ammapet, Salem."
+    );
     return (
         <div id="about" className="w-full">
             {/* Our Story */}
