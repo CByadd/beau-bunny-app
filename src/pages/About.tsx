@@ -44,7 +44,7 @@ export const About = () => {
                             {/* Photo Column */}
                             <div className="w-full md:w-5/12 relative">
                                 <div className="aspect-[4/5] rounded-3xl overflow-hidden shadow-2xl relative z-10 group-hover:-translate-y-2 transition-transform duration-700">
-                                    <img src="https://images.unsplash.com/photo-1612349317150-e410f624c427?ixlib=rb-1.2.1&auto=format&fit=crop&w=400&q=80" alt="Mrs. Jeyanthi" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+                                    <img src="https://res.cloudinary.com/dvmuf6jfj/image/upload/v1785831294/Bea%20Bunny/hs2skgw6sln2udyp2aoy.jpg" alt="Mrs. Jeyanthi" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
                                 </div>
                                 {/* Elegant background accent */}
                                 <div className="absolute -inset-4 bg-orange-50 rounded-3xl -z-10 transform translate-x-3 translate-y-3 group-hover:translate-x-5 group-hover:translate-y-5 transition-transform duration-700 border border-orange-100"></div>
